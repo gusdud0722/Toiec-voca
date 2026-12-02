@@ -634,6 +634,7 @@ function setStar(id, val) {
 const audioPlayer = document.getElementById("audioPlayer");
 let currentPlayingBtn = null;
 let clipTimer = null;
+let clipEnd = null;
 
 function clearPlaying() {
   if (currentPlayingBtn) {
@@ -670,16 +671,16 @@ function playAudio(w, btnEl = null) {
   const start = info.start[i];
   const dur = info.dur[i];
   const begin = () => {
+    clipEnd = start + dur;
     try { audioPlayer.currentTime = start; } catch (e) {}
     audioPlayer.play().catch(err => {
       console.log("Audio play err:", err);
+      clipEnd = null;
       clearPlaying();
     });
     clearTimeout(clipTimer);
-    clipTimer = setTimeout(() => {
-      audioPlayer.pause();
-      clearPlaying();
-    }, (dur + 0.25) * 1000);
+    // safety net in case timeupdate does not fire (e.g. paused by the system)
+    clipTimer = setTimeout(stopClip, (dur + 4) * 1000);
   };
 
   if (audioPlayer.getAttribute("src") !== info.file) {
@@ -694,8 +695,17 @@ function playAudio(w, btnEl = null) {
   }
 }
 
-audioPlayer.onended = () => { clearTimeout(clipTimer); clearPlaying(); };
-audioPlayer.onerror = () => { clearTimeout(clipTimer); clearPlaying(); };
+function stopClip() {
+  clipEnd = null;
+  clearTimeout(clipTimer);
+  try { audioPlayer.pause(); } catch (e) {}
+  clearPlaying();
+}
+audioPlayer.ontimeupdate = () => {
+  if (clipEnd !== null && audioPlayer.currentTime >= clipEnd - 0.02) stopClip();
+};
+audioPlayer.onended = () => { clipEnd = null; clearTimeout(clipTimer); clearPlaying(); };
+audioPlayer.onerror = () => { clipEnd = null; clearTimeout(clipTimer); clearPlaying(); };
 
 // Timer (1 hour = 3600s)
 let timerSec = 3600;
@@ -761,6 +771,7 @@ function switchDay(d) {
   try { localStorage.setItem("toeic_current_day", String(currentDay)); } catch (e) {}
 
   // stop audio from the previous day
+  clipEnd = null;
   clearTimeout(clipTimer);
   try { audioPlayer.pause(); audioPlayer.removeAttribute("src"); audioPlayer.load(); } catch (e) {}
   clearPlaying();
