@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>첫 단추 Day 1 · 영단어 60</title>
+<meta name="description" content="토익 Part 1 빈출 영단어 60개를 1시간에 외우는 암기 웹앱">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="첫단추 영단어">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#2F6BFF">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-sub: #F0F2F5;
+    --text: #181A1F;
+    --text-sub: #656D7A;
+    --border: #E3E6EC;
+    --accent: #2F6BFF;
+    --accent-soft: #EAF0FF;
+    --green: #16A34A;
+    --green-soft: #E9F9EF;
+    --amber: #D97706;
+    --amber-soft: #FEF3C7;
+    --red: #DC2626;
+    --red-soft: #FEE2E2;
+    --shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101216;
+      --surface: #1A1D24;
+      --surface-sub: #242832;
+      --text: #F2F4F8;
+      --text-sub: #9AA3B2;
+      --border: #2C313D;
+      --accent: #5C8BFF;
+      --accent-soft: rgba(92,139,255,0.16);
+      --green: #34D399;
+      --green-soft: rgba(52,211,153,0.14);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251,191,36,0.14);
+      --red: #F87171;
+      --red-soft: rgba(248,113,113,0.14);
+      --shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 16px;
+  }
+
+  /* Header & Timer */
+  .top-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .title-wrap h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .title-wrap p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-sub);
+    padding: 6px 10px;
+    border-radius: 12px;
+  }
+  .timer-display {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 15px;
+    font-weight: 700;
+    min-width: 54px;
+    text-align: center;
+  }
+  .btn-mini {
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn-mini.ghost {
+    background: transparent;
+    color: var(--text-sub);
+    border: 1px solid var(--border);
+  }
+  .progress-wrap {
+    margin-top: 12px;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 5px;
+  }
+  .progress-meta strong { color: var(--text); }
+  .progress-bar {
+    height: 8px;
+    background: var(--surface-sub);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .sound-tip {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Routine Tip */
+  .routine-toggle {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--accent);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .routine-box {
+    display: none;
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: var(--accent-soft);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  .routine-box.open { display: block; }
+  .routine-box div { margin: 2px 0; }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Controls bar */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 99px;
+    cursor: pointer;
+  }
+  .chip.on {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Word List */
+  .word-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 720px) {
+    .word-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    transition: opacity 0.15s, border-color 0.15s;
+  }
+  .word-card.done {
+    border-color: var(--green);
+    background: var(--green-soft);
+  }
+  .word-main { flex: 1; min-width: 0; }
+  .word-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 2px;
+  }
+  .word-en {
+    font-size: 15px;
+    font-weight: 700;
+    word-break: break-word;
+    cursor: pointer;
+  }
+  .word-ko {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--text-sub);
+    cursor: pointer;
+  }
+  .masked {
+    background: var(--surface-sub);
+    color: transparent !important;
+    border-radius: 6px;
+    user-select: none;
+    display: inline-block;
+    padding: 0 6px;
+  }
+  .word-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .icon-btn.playing {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .icon-btn.star.on {
+    background: var(--amber-soft);
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+  .icon-btn.check.on {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+
+  /* Flashcard */
+  .fc-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .fc-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-sub);
+    margin-bottom: 8px;
+  }
+  .fc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    min-height: 230px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    position: relative;
+  }
+  .fc-badge {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .fc-speak {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+  }
+  .fc-front {
+    font-size: 22px;
+    font-weight: 700;
+    word-break: break-word;
+  }
+  .fc-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  .fc-back {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    width: 100%;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    display: none;
+  }
+  .fc-card.flipped .fc-back { display: block; }
+  .fc-card.flipped .fc-hint { display: none; }
+  .fc-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .btn-big {
+    border: 0;
+    border-radius: 14px;
+    padding: 13px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-again { background: var(--amber-soft); color: var(--amber); }
+  .btn-know { background: var(--green); color: #fff; }
+  .fc-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  /* Quiz */
+  .quiz-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .quiz-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+  }
+  .quiz-q {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 10px 0 16px;
+    text-align: center;
+    word-break: break-word;
+  }
+  .quiz-opts {
+    display: grid;
+    gap: 8px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .opt-btn.correct {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .opt-btn.wrong {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .quiz-result {
+    text-align: center;
+    padding: 14px 6px;
+  }
+  .quiz-result h3 { margin: 0 0 6px; font-size: 20px; }
+  .quiz-result p { margin: 0 0 14px; color: var(--text-sub); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-card">
+    <div class="top-row">
+      <div class="title-wrap">
+        <h1>첫 단추 Day 1 · 빈출 60</h1>
+        <p>Part 1 핵심 · 60개 집중 암기</p>
+      </div>
+      <div class="timer-box">
+        <span class="timer-display" id="timerDisplay">60:00</span>
+        <button class="btn-mini" id="timerToggle">시작</button>
+        <button class="btn-mini ghost" id="timerReset">리셋</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>암기 완료 <strong id="doneCount">0</strong> / 60</span>
+        <span>헷갈림(⭐) <strong id="starCount">0</strong>개</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <div class="sound-tip">💡 🔊 발음은 실제 음성 오디오로 바로 재생돼요. (소리가 안 들리면 측면 무음 모드를 해제해 주세요!)</div>
+
+    <button class="routine-toggle" id="routineToggle">⏱️ 1시간 추천 루틴 보기</button>
+    <div class="routine-box" id="routineBox">
+      <div><strong>1) 0~20분 (1회독)</strong> : 전체 목록에서 🔊 소리 들으며 60개 뜻 훑기</div>
+      <div><strong>2) 20~40분 (플래시카드)</strong> : 헷갈리는 건 ⭐ 누르며 집중 암기</div>
+      <div><strong>3) 40~55분 (스피드 퀴즈)</strong> : 테스트 → 틀린 것만 자동 ⭐</div>
+      <div><strong>4) 55~60분 (최종 점검)</strong> : ⭐ 헷갈림만 다시 풀고 끝!</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="list">전체 60개</button>
+    <button class="tab-btn" data-tab="card">플래시카드</button>
+    <button class="tab-btn" data-tab="quiz">스피드 퀴즈</button>
+  </div>
+
+  <!-- 1. LIST PANEL -->
+  <div class="panel active" id="panel-list">
+    <div class="controls">
+      <button class="chip" id="maskKoBtn">뜻 가리기</button>
+      <button class="chip" id="maskEnBtn">영어 가리기</button>
+      <button class="chip" id="filterStarBtn">⭐ 헷갈림만</button>
+      <button class="chip" id="filterTodoBtn">미암기만</button>
+    </div>
+    <div class="word-grid" id="wordGrid"></div>
+  </div>
+
+  <!-- 2. FLASHCARD PANEL -->
+  <div class="panel" id="panel-card">
+    <div class="fc-wrap">
+      <div class="controls">
+        <button class="chip on" id="fcAllBtn">전체 (60)</button>
+        <button class="chip" id="fcStarBtn">⭐ 헷갈림만</button>
+        <button class="chip" id="fcShuffleBtn">순서 섞기</button>
+      </div>
+      <div class="fc-status">
+        <span id="fcIndexText">1 / 60</span>
+        <span id="fcModeText">카드를 탭하면 뜻이 나와요</span>
+      </div>
+      <div class="fc-card" id="fcCard">
+        <span class="fc-badge" id="fcBadge">#1</span>
+        <button class="icon-btn fc-speak" id="fcSpeakBtn" title="발음 듣기">🔊</button>
+        <div class="fc-front" id="fcFront"></div>
+        <div class="fc-hint">탭해서 뜻 확인하기</div>
+        <div class="fc-back" id="fcBack"></div>
+      </div>
+      <div class="fc-btns">
+        <button class="btn-big btn-again" id="fcAgainBtn">⭐ 헷갈려요</button>
+        <button class="btn-big btn-know" id="fcKnowBtn">✅ 외웠어요</button>
+      </div>
+      <div class="fc-nav">
+        <button class="btn-mini ghost" id="fcPrevBtn">← 이전</button>
+        <button class="btn-mini ghost" id="fcNextBtn">다음 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. QUIZ PANEL -->
+  <div class="panel" id="panel-quiz">
+    <div class="quiz-wrap">
+      <div class="controls">
+        <button class="chip on" id="qModeEnKo">영어 → 뜻</button>
+        <button class="chip" id="qModeKoEn">뜻 → 영어</button>
+        <button class="chip" id="qScopeAll">전체 60개</button>
+        <button class="chip" id="qScopeStar">⭐ 헷갈림만</button>
+      </div>
+      <div class="quiz-box" id="quizBox"></div>
+    </div>
+  </div>
+</div>
+
+<audio id="audioPlayer" preload="auto"></audio>
+
+<script>
+const WORDS = [
+  { id: 1, en: "be propped against = lean against / on", ko: "~에 기대어 세워져 있다" },
+  { id: 2, en: "lean over / on / forward = bend over / down", ko: "(앞으로) 숙이다, 구부리다" },
+  { id: 3, en: "archway", ko: "아치형 입구" },
+  { id: 4, en: "pillar = column", ko: "(건물의) 기둥" },
+  { id: 5, en: "hold = grasp = grip = grab = clutch", ko: "잡고 있는 (상태)" },
+  { id: 6, en: "jot down = write down = put down", ko: "~을 쓰다, 적다" },
+  { id: 7, en: "podium", ko: "(연설자 등이 올라서는) 연단" },
+  { id: 8, en: "scattered = spread out = strewn", ko: "(여기 저기에) 흩어지다" },
+  { id: 9, en: "disembark = get off", ko: "(배, 비행기 등에서) 내리다 <동작>" },
+  { id: 10, en: "get on = get into = board", ko: "(배, 비행기 등에) 타다 <동작>" },
+  { id: 11, en: "squat (down) = crouch (down)", ko: "쪼그려 앉다" },
+  { id: 12, en: "kneel (down)", ko: "무릎을 꿇다" },
+  { id: 13, en: "laying bricks", ko: "벽돌을 깔고 있다" },
+  { id: 14, en: "ramp", ko: "경사로" },
+  { id: 15, en: "Pushing a wheelbarrow", ko: "손수레를 밀고 있다" },
+  { id: 16, en: "stool", ko: "(등받이 없는) 의자" },
+  { id: 17, en: "shovel", ko: "삽, 삽질하다" },
+  { id: 18, en: "paddle = row", ko: "노, 노를 젓다" },
+  { id: 19, en: "sail", ko: "(배 등이) 항해하다" },
+  { id: 20, en: "float", ko: "(액체 위에) 뜨다, 띄우다" },
+  { id: 21, en: "ferry = ship = vessel = boat", ko: "연락선, 배" },
+  { id: 22, en: "browse = look around", ko: "둘러보다" },
+  { id: 23, en: "study = examine = stare at = gaze at = inspect = admiring", ko: "~을 자세히 살펴보다" },
+  { id: 24, en: "artwork = painting", ko: "예술 작품, 그림" },
+  { id: 25, en: "windowsill = window ledge", ko: "창턱" },
+  { id: 26, en: "Aisle = corridor = hallway", ko: "복도" },
+  { id: 27, en: "Ascend = go up = climb up", ko: "(계단 등을) 오르다" },
+  { id: 28, en: "stair = stairway = staircase = step", ko: "계단" },
+  { id: 29, en: "bulletin board = display board", ko: "게시판" },
+  { id: 30, en: "In a row = in a line", ko: "한 줄로" },
+  { id: 31, en: "be mounted = be hung = be hanging", ko: "(벽 등에) 걸려 있다" },
+  { id: 32, en: "suspend", ko: "(천장 등에) 매달다" },
+  { id: 33, en: "give a presentation = deliver a presentation = make a speech = announce = address", ko: "발표하다" },
+  { id: 34, en: "statue = sculpture", ko: "조각상" },
+  { id: 35, en: "fountain", ko: "분수대" },
+  { id: 36, en: "cash register = checkout counter", ko: "금전 출납기, 포스기" },
+  { id: 37, en: "patron = customer = client = shopper", ko: "고객" },
+  { id: 38, en: "Cashier = clerk = attendant = employee", ko: "직원" },
+  { id: 39, en: "from a distance", ko: "멀리서, 먼 곳에" },
+  { id: 40, en: "pave", ko: "(길을) 포장하다" },
+  { id: 41, en: "Pavement = path = way = track = street", ko: "길, 보도" },
+  { id: 42, en: "Stroll = walk", ko: "걷다" },
+  { id: 43, en: "railing = handrail", ko: "난간" },
+  { id: 44, en: "wipe = polish = shine = scrub", ko: "닦다" },
+  { id: 45, en: "put away = put aside = set aside", ko: "(물건 등을) 치우다" },
+  { id: 46, en: "surround", ko: "둘러싸다" },
+  { id: 47, en: "load", ko: "(짐을) 싣다, (복사기 등에) 종이를 채우다" },
+  { id: 48, en: "piled (up) = stacked (up)", ko: "쌓여 있다" },
+  { id: 49, en: "shake hands", ko: "악수를 하다" },
+  { id: 50, en: "wave", ko: "(손, 팔 등을) 흔들다" },
+  { id: 51, en: "point at = point to", ko: "(손으로) 가리키다" },
+  { id: 52, en: "porch", ko: "현관" },
+  { id: 53, en: "unoccupied = empty = vacant = deserted", ko: "비어 있는" },
+  { id: 54, en: "lead to = run along = extend = span", ko: "(길 등이) 쭉 뻗어 있다, ~로 이어지다" },
+  { id: 55, en: "counter = workstation = worktop", ko: "(허리 높이 정도의 평평한) 작업대" },
+  { id: 56, en: "crate = carton = container = box", ko: "상자" },
+  { id: 57, en: "be facing = be heading", ko: "~을 마주보다, 향하다" },
+  { id: 58, en: "mow = cut = trim", ko: "(잔디 등을) 깎다" },
+  { id: 59, en: "pier = wharf = dock = port = harbor", ko: "항구" },
+  { id: 60, en: "dock = tie = secure = fasten", ko: "(배를) 정박하다" }
+];
+
+// Per-item localStorage helpers
+function isDone(id) { return localStorage.getItem("w_done_" + id) === "1"; }
+function isStar(id) { return localStorage.getItem("w_star_" + id) === "1"; }
+function setDone(id, val) {
+  if (val) localStorage.setItem("w_done_" + id, "1");
+  else localStorage.removeItem("w_done_" + id);
+}
+function setStar(id, val) {
+  if (val) localStorage.setItem("w_star_" + id, "1");
+  else localStorage.removeItem("w_star_" + id);
+}
+
+// Audio Player via local mp3 files (iPhone safe)
+const audioPlayer = document.getElementById("audioPlayer");
+let currentPlayingBtn = null;
+
+function playAudio(id, btnEl = null) {
+  if (!id) return;
+  if (currentPlayingBtn) {
+    currentPlayingBtn.classList.remove("playing");
+    currentPlayingBtn = null;
+  }
+  if (btnEl) {
+    currentPlayingBtn = btnEl;
+    btnEl.classList.add("playing");
+  }
+
+  audioPlayer.src = `audio/${id}.mp3`;
+  audioPlayer.play().catch(err => {
+    console.log("Audio play err:", err);
+    if (btnEl) btnEl.classList.remove("playing");
+  });
+}
+
+audioPlayer.onended = () => {
+  if (currentPlayingBtn) {
+    currentPlayingBtn.classList.remove("playing");
+    currentPlayingBtn = null;
+  }
+};
+audioPlayer.onerror = () => {
+  if (currentPlayingBtn) {
+    currentPlayingBtn.classList.remove("playing");
+    currentPlayingBtn = null;
+  }
+};
+
+// Timer (1 hour = 3600s)
+let timerSec = 3600;
+let timerInt = null;
+const timerDisplay = document.getElementById("timerDisplay");
+const timerToggle = document.getElementById("timerToggle");
+function renderTimer() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+  const s = String(timerSec % 60).padStart(2, "0");
+  timerDisplay.textContent = m + ":" + s;
+}
+timerToggle.onclick = () => {
+  if (timerInt) {
+    clearInterval(timerInt);
+    timerInt = null;
+    timerToggle.textContent = "재개";
+  } else {
+    timerToggle.textContent = "일시정지";
+    timerInt = setInterval(() => {
+      if (timerSec > 0) { timerSec--; renderTimer(); }
+      else { clearInterval(timerInt); timerInt = null; timerToggle.textContent = "완료!"; }
+    }, 1000);
+  }
+};
+document.getElementById("timerReset").onclick = () => {
+  clearInterval(timerInt); timerInt = null; timerSec = 3600;
+  timerToggle.textContent = "시작"; renderTimer();
+};
+
+document.getElementById("routineToggle").onclick = () => {
+  document.getElementById("routineBox").classList.toggle("open");
+};
+
+function updateProgress() {
+  const done = WORDS.filter(w => isDone(w.id)).length;
+  const star = WORDS.filter(w => isStar(w.id)).length;
+  document.getElementById("doneCount").textContent = done;
+  document.getElementById("starCount").textContent = star;
+  document.getElementById("progressFill").style.width = ((done / WORDS.length) * 100) + "%";
+}
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    if (btn.dataset.tab === "list") renderList();
+    if (btn.dataset.tab === "card") renderCard();
+    if (btn.dataset.tab === "quiz") startQuiz();
+  };
+});
+
+// 1. LIST
+let maskKo = false, maskEn = false, filterStar = false, filterTodo = false;
+document.getElementById("maskKoBtn").onclick = (e) => { maskKo = !maskKo; e.target.classList.toggle("on", maskKo); renderList(); };
+document.getElementById("maskEnBtn").onclick = (e) => { maskEn = !maskEn; e.target.classList.toggle("on", maskEn); renderList(); };
+document.getElementById("filterStarBtn").onclick = (e) => { filterStar = !filterStar; e.target.classList.toggle("on", filterStar); renderList(); };
+document.getElementById("filterTodoBtn").onclick = (e) => { filterTodo = !filterTodo; e.target.classList.toggle("on", filterTodo); renderList(); };
+
+function renderList() {
+  const grid = document.getElementById("wordGrid");
+  const list = WORDS.filter(w => (!filterStar || isStar(w.id)) && (!filterTodo || !isDone(w.id)));
+  if (!list.length) {
+    grid.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-sub);grid-column:1/-1;">조건에 맞는 단어가 없어요! 🎉</div>`;
+    return;
+  }
+  grid.innerHTML = "";
+  list.forEach(w => {
+    const done = isDone(w.id), star = isStar(w.id);
+    const card = document.createElement("div");
+    card.className = "word-card" + (done ? " done" : "");
+    card.innerHTML = `
+      <div class="word-main">
+        <div class="word-num">#${w.id}</div>
+        <div class="word-en ${maskEn ? 'masked' : ''}">${w.en}</div>
+        <div class="word-ko ${maskKo ? 'masked' : ''}">${w.ko}</div>
+      </div>
+      <div class="word-actions">
+        <button class="icon-btn speak-btn" title="발음 듣기">🔊</button>
+        <button class="icon-btn star ${star ? 'on' : ''}" title="헷갈림">★</button>
+        <button class="icon-btn check ${done ? 'on' : ''}" title="암기완료">✓</button>
+      </div>
+    `;
+    const enEl = card.querySelector(".word-en");
+    const koEl = card.querySelector(".word-ko");
+    enEl.onclick = () => enEl.classList.toggle("masked");
+    koEl.onclick = () => koEl.classList.toggle("masked");
+    const spkBtn = card.querySelector(".speak-btn");
+    spkBtn.onclick = () => playAudio(w.id, spkBtn);
+    card.querySelector(".star").onclick = () => { setStar(w.id, !isStar(w.id)); updateProgress(); renderList(); };
+    card.querySelector(".check").onclick = () => {
+      const next = !isDone(w.id);
+      setDone(w.id, next);
+      if (next && isStar(w.id)) setStar(w.id, false);
+      updateProgress(); renderList();
+    };
+    grid.appendChild(card);
+  });
+}
+
+// 2. FLASHCARD
+let fcDeck = [...WORDS];
+let fcIdx = 0;
+let fcStarOnly = false;
+function buildFcDeck(shuffle = false) {
+  fcDeck = fcStarOnly ? WORDS.filter(w => isStar(w.id)) : [...WORDS];
+  if (shuffle) fcDeck.sort(() => Math.random() - 0.5);
+  fcIdx = 0;
+}
+document.getElementById("fcAllBtn").onclick = () => {
+  fcStarOnly = false;
+  document.getElementById("fcAllBtn").classList.add("on");
+  document.getElementById("fcStarBtn").classList.remove("on");
+  buildFcDeck(); renderCard();
+};
+document.getElementById("fcStarBtn").onclick = () => {
+  fcStarOnly = true;
+  document.getElementById("fcStarBtn").classList.add("on");
+  document.getElementById("fcAllBtn").classList.remove("on");
+  buildFcDeck(); renderCard();
+};
+document.getElementById("fcShuffleBtn").onclick = () => { buildFcDeck(true); renderCard(); };
+
+const fcCard = document.getElementById("fcCard");
+fcCard.onclick = (e) => {
+  if (e.target.closest("#fcSpeakBtn")) return;
+  fcCard.classList.toggle("flipped");
+};
+const fcSpeakBtn = document.getElementById("fcSpeakBtn");
+fcSpeakBtn.onclick = (e) => {
+  e.stopPropagation();
+  if (fcDeck[fcIdx]) playAudio(fcDeck[fcIdx].id, fcSpeakBtn);
+};
+function renderCard() {
+  fcCard.classList.remove("flipped");
+  if (!fcDeck.length) {
+    document.getElementById("fcIndexText").textContent = "0 / 0";
+    document.getElementById("fcBadge").textContent = "완료";
+    document.getElementById("fcFront").textContent = "헷갈리는 단어가 없어요! 🎉";
+    document.getElementById("fcBack").textContent = "";
+    return;
+  }
+  const w = fcDeck[fcIdx];
+  document.getElementById("fcIndexText").textContent = `${fcIdx + 1} / ${fcDeck.length}`;
+  document.getElementById("fcBadge").textContent = `#${w.id}` + (isStar(w.id) ? " ⭐" : "");
+  document.getElementById("fcFront").textContent = w.en;
+  document.getElementById("fcBack").textContent = w.ko;
+}
+document.getElementById("fcAgainBtn").onclick = () => {
+  if (!fcDeck.length) return;
+  const w = fcDeck[fcIdx];
+  setStar(w.id, true); setDone(w.id, false);
+  updateProgress();
+  fcIdx = (fcIdx + 1) % fcDeck.length;
+  renderCard();
+};
+document.getElementById("fcKnowBtn").onclick = () => {
+  if (!fcDeck.length) return;
+  const w = fcDeck[fcIdx];
+  setDone(w.id, true); setStar(w.id, false);
+  updateProgress();
+  if (fcStarOnly) {
+    fcDeck.splice(fcIdx, 1);
+    if (fcIdx >= fcDeck.length) fcIdx = 0;
+  } else {
+    fcIdx = (fcIdx + 1) % fcDeck.length;
+  }
+  renderCard();
+};
+document.getElementById("fcPrevBtn").onclick = () => { if (fcDeck.length) { fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderCard(); } };
+document.getElementById("fcNextBtn").onclick = () => { if (fcDeck.length) { fcIdx = (fcIdx + 1) % fcDeck.length; renderCard(); } };
+
+// 3. QUIZ
+let qMode = "enko"; // enko | koen
+let qScope = "all"; // all | star
+let qList = [], qIdx = 0, qScore = 0, qWrong = [], qLocked = false;
+
+document.getElementById("qModeEnKo").onclick = () => { qMode = "enko"; setQChips(); startQuiz(); };
+document.getElementById("qModeKoEn").onclick = () => { qMode = "koen"; setQChips(); startQuiz(); };
+document.getElementById("qScopeAll").onclick = () => { qScope = "all"; setQChips(); startQuiz(); };
+document.getElementById("qScopeStar").onclick = () => { qScope = "star"; setQChips(); startQuiz(); };
+
+function setQChips() {
+  document.getElementById("qModeEnKo").classList.toggle("on", qMode === "enko");
+  document.getElementById("qModeKoEn").classList.toggle("on", qMode === "koen");
+  document.getElementById("qScopeAll").classList.toggle("on", qScope === "all");
+  document.getElementById("qScopeStar").classList.toggle("on", qScope === "star");
+}
+
+function startQuiz(customList = null) {
+  const base = customList || (qScope === "star" ? WORDS.filter(w => isStar(w.id)) : [...WORDS]);
+  qList = [...base].sort(() => Math.random() - 0.5);
+  qIdx = 0; qScore = 0; qWrong = []; qLocked = false;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const box = document.getElementById("quizBox");
+  if (!qList.length) {
+    box.innerHTML = `<div class="quiz-result"><h3>문제 없음 🎉</h3><p>⭐ 헷갈리는 단어가 하나도 없어요!</p></div>`;
+    return;
+  }
+  if (qIdx >= qList.length) {
+    box.innerHTML = `
+      <div class="quiz-result">
+        <h3>${qScore} / ${qList.length} 정답!</h3>
+        <p>${qWrong.length ? `틀린 ${qWrong.length}개는 자동으로 ⭐ 헷갈림에 저장했어요.` : "60개 완벽하게 다 맞히셨어요! 🏆"}</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          ${qWrong.length ? `<button class="btn-mini" id="retryWrongBtn">틀린 ${qWrong.length}개만 다시 풀기</button>` : ""}
+          <button class="btn-mini ghost" id="restartQuizBtn">처음부터 다시</button>
+        </div>
+      </div>
+    `;
+    if (qWrong.length) document.getElementById("retryWrongBtn").onclick = () => startQuiz(qWrong);
+    document.getElementById("restartQuizBtn").onclick = () => startQuiz();
+    return;
+  }
+  const cur = qList[qIdx];
+  const others = WORDS.filter(w => w.id !== cur.id).sort(() => Math.random() - 0.5).slice(0, 3);
+  const opts = [cur, ...others].sort(() => Math.random() - 0.5);
+
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-sub);">
+      <span>문제 ${qIdx + 1} / ${qList.length}</span>
+      <span>맞힌 개수 ${qScore}</span>
+    </div>
+    <div class="quiz-q">${qMode === "enko" ? cur.en : cur.ko}</div>
+    <div class="quiz-opts">
+      ${opts.map((o, i) => `<button class="opt-btn" data-id="${o.id}">${qMode === "enko" ? o.ko : o.en}</button>`).join("")}
+    </div>
+  `;
+  box.querySelectorAll(".opt-btn").forEach(btn => {
+    btn.onclick = () => {
+      if (qLocked) return;
+      qLocked = true;
+      const picked = Number(btn.dataset.id);
+      if (picked === cur.id) {
+        btn.classList.add("correct");
+        qScore++;
+        setDone(cur.id, true); setStar(cur.id, false);
+      } else {
+        btn.classList.add("wrong");
+        box.querySelector(`.opt-btn[data-id="${cur.id}"]`).classList.add("correct");
+        qWrong.push(cur);
+        setStar(cur.id, true); setDone(cur.id, false);
+      }
+      updateProgress();
+      setTimeout(() => { qIdx++; qLocked = false; renderQuiz(); }, 650);
+    };
+  });
+}
+
+setQChips();
+updateProgress();
+renderList();
+</script>
+</body>
+</html>

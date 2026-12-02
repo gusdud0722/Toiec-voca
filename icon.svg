@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="첫 단추 영단어">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A82FF"/>
+      <stop offset="1" stop-color="#2554D6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="rotate(-7 256 256)">
+    <rect x="104" y="150" width="304" height="224" rx="30" fill="#FFFFFF" opacity="0.35"/>
+    <rect x="96" y="136" width="304" height="224" rx="30" fill="#FFFFFF"/>
+    <rect x="136" y="192" width="168" height="22" rx="11" fill="#2F6BFF"/>
+    <rect x="136" y="238" width="224" height="18" rx="9" fill="#C9D8FF"/>
+    <rect x="136" y="276" width="192" height="18" rx="9" fill="#C9D8FF"/>
+    <circle cx="336" cy="306" r="30" fill="#16A34A"/>
+    <path d="M322 306l10 10 20-21" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
