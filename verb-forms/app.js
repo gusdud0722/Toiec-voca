@@ -491,16 +491,15 @@
     const f = FORM_MAP[cur.form];
     const isFormMode = state.qMode === "form";
     const opts = isFormMode ? formOptionsHtml(cur) : meaningOptionsHtml(cur);
-    const hint = (cur.id === "f1-08" || cur.id === "f1-15" || cur.id === "f2-07" || cur.id === "f2-08")
-      ? "이 뜻일 때의 형식을 고르세요"
-      : "";
+    const ambiguous = ["f1-08", "f1-15", "f2-07", "f2-08"].indexOf(cur.id) >= 0;
+    const hint = isFormMode && ambiguous ? "뜻: " + cur.ko + " → 이 뜻일 때의 형식을 고르세요" : "";
 
     box.innerHTML =
       '<div class="quiz-top"><span>문제 ' + (state.qIdx + 1) + " / " + state.qList.length + "</span>" +
       "<span>맞힌 개수 " + state.qScore + "</span></div>" +
       '<div class="quiz-q-label">' + (isFormMode ? "이 동사는 몇 형식일까요?" : "이 동사의 뜻은?") + "</div>" +
       '<div class="quiz-q">' + (isFormMode && cur.cat ? '<span class="q-cat">' + esc(cur.cat) + "</span>" : "") + esc(cur.en.join(" / ")) + "</div>" +
-      (hint ? '<div class="quiz-hint">' + hint + "</div>" : "") +
+      (hint ? '<div class="quiz-hint">' + esc(hint) + "</div>" : "") +
       '<div class="quiz-speak-row"><button class="icon-btn" id="quizSpeak" type="button" title="발음 듣기">🔊</button></div>' +
       '<div class="quiz-opts">' + opts + "</div>";
 
