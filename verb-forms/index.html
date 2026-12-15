@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="형식별 동사">
-<meta name="description" content="영어 문장 1·2·4·5형식별 동사 66개를 형식과 함께 외우는 암기 웹앱">
+<meta name="description" content="영어 문장 1·2·4·5형식별 동사 67개를 한눈에 보고 빈칸으로 외우는 암기 웹앱">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -229,21 +229,66 @@
   .check-table .cr .cp { padding: 6px 10px; }
 
   /* ── Main tabs ── */
-  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
   .tab-btn {
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-sub);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    padding: 10px 6px;
+    padding: 10px 3px;
     border-radius: 12px;
     cursor: pointer;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
   }
   .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
   .panel { display: none; }
   .panel.active { display: block; }
+
+  /* ── 한눈에 보기 (치트시트) ── */
+  body.cheat-on #formSummary { display: none; }
+  body.cheat-on .top-card { padding: 10px 12px 11px; margin-bottom: 8px; }
+  body.cheat-on .sound-tip { display: none; }
+  body.cheat-on .progress-wrap { margin-top: 8px; }
+  body.cheat-on .form-tabs { margin-bottom: 8px; }
+  body.cheat-on .tabs { margin-bottom: 8px; }
+  body.cheat-on .title-wrap p { display: none; }
+
+  .cheat-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 9px 12px 13px;
+    box-shadow: var(--shadow);
+  }
+  .cheat-hint { font-size: 11px; color: var(--text-sub); margin: 0 0 8px; line-height: 1.4; }
+  .cblock { margin-bottom: 9px; }
+  .cblock:last-child { margin-bottom: 0; }
+  .cb-head {
+    display: flex; align-items: baseline; gap: 5px;
+    font-size: 12.5px; font-weight: 800; color: var(--fc);
+    margin: 0 0 2px; padding-bottom: 2px; border-bottom: 1px solid var(--border);
+  }
+  .cb-head .cb-sub { font-size: 11px; font-weight: 700; color: var(--text-sub); }
+  .cb-head .cb-abbr { font-size: 9.5px; font-weight: 700; color: var(--fc); opacity: 0.6; margin-left: auto; letter-spacing: 0.2px; }
+  .cb-subline { font-size: 12px; font-weight: 800; color: var(--text); margin: 7px 0 2px; }
+  .cheat-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px; padding: 1px 0 1px 2px; }
+  .cg-ko { font-size: 11.5px; font-weight: 600; color: var(--text-sub); word-break: keep-all; }
+  .cg-ko::after { content: ":"; }
+  .cw {
+    font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12.5px; font-weight: 700;
+    color: var(--fc);
+    background: transparent;
+    border: 0; padding: 1px 2px; border-radius: 5px;
+    cursor: pointer; letter-spacing: 0.2px; line-height: 1.5;
+  }
+  .cw.rev { background: var(--fc-soft); }
+  .cg-speak { border: 0; background: transparent; font-size: 10px; padding: 1px 2px; cursor: pointer; opacity: 0.45; line-height: 1; }
+  .cg-speak.playing { opacity: 1; }
+  .cheat-empty { text-align: center; color: var(--text-sub); font-size: 13px; padding: 22px 6px; }
 
   /* ── Controls ── */
   .controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -489,7 +534,7 @@
     <div class="top-row">
       <div class="title-wrap">
         <h1>영어 문장 형식별 동사</h1>
-        <p id="scopeSubtitle">1·2·4·5형식 동사 66개 · 형식으로 묶어서 암기</p>
+        <p id="scopeSubtitle">1·2·4·5형식 동사 67개 · 형식으로 묶어서 암기</p>
       </div>
       <div class="timer-box">
         <span class="timer-display" id="timerDisplay">60:00</span>
@@ -513,13 +558,29 @@
   <div class="summary" id="formSummary"></div>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="list" type="button">전체 목록</button>
+    <button class="tab-btn active" data-tab="cheat" type="button">한눈에 보기</button>
+    <button class="tab-btn" data-tab="list" type="button">전체 목록</button>
     <button class="tab-btn" data-tab="card" type="button">플래시카드</button>
     <button class="tab-btn" data-tab="quiz" type="button">스피드 퀴즈</button>
   </div>
 
+  <!-- 0. 한눈에 보기 -->
+  <div class="panel active" id="panel-cheat">
+    <div class="controls">
+      <button class="chip on" id="cheatAllBtn" type="button">전체 보기</button>
+      <button class="chip" id="cheatFirstBtn" type="button">첫 글자 빈칸</button>
+      <button class="chip" id="cheatFullBtn" type="button">전체 빈칸</button>
+      <button class="chip" id="cheatKoBtn" type="button">뜻 가리기</button>
+      <button class="chip" id="cheatResetBtn" type="button">모두 가리기</button>
+    </div>
+    <div class="cheat-wrap">
+      <div class="cheat-hint" id="cheatHint"></div>
+      <div id="cheatBody"></div>
+    </div>
+  </div>
+
   <!-- 1. 목록 -->
-  <div class="panel active" id="panel-list">
+  <div class="panel" id="panel-list">
     <div class="controls">
       <button class="chip" id="maskEnBtn" type="button">동사 가리기</button>
       <button class="chip" id="maskKoBtn" type="button">뜻 가리기</button>
@@ -575,7 +636,8 @@
   </div>
 
   <footer>
-    <div class="src">자료: 『영어 문장 형식별 동사 정리』 PDF 4쪽 전체 · 항목 49개 / 동사 66개</div>
+    <div class="src">자료: 『영어 문장 형식별 동사 정리』 PDF 4쪽 전체 · 항목 50개 / 동사 67개</div>
+    <div class="src">※ 원본 PDF에 없던 5형식 동사원형 목적보어 동사 <b>help</b>는 보완해 넣었습니다.</div>
     <div class="src">※ 동사는 문맥과 의미에 따라 여러 문장 형식으로 쓰일 수 있습니다. 위 정리는 PDF에서 제시한 대표 용법을 기준으로 했습니다.</div>
   </footer>
 </div>

@@ -44,6 +44,7 @@
     return word.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
   }
   function audioOf(v) { return v.en.map(w => "audio/" + slug(w) + ".mp3"); }
+  function audioFor(w) { return "audio/" + slug(w) + ".mp3"; }
   function isDone(id) { return STORE.get("done_" + id, "") === "1"; }
   function isStar(id) { return STORE.get("star_" + id, "") === "1"; }
   function setDone(id, v) { v ? STORE.set("done_" + id, "1") : STORE.del("done_" + id); }
@@ -132,6 +133,8 @@
     renderList();
     buildDeck();
     renderCard();
+    state.revealed = {};
+    renderCheat();
     if ($("#panel-quiz").classList.contains("active")) startQuiz();
     else renderQuizScope();
   }
@@ -286,6 +289,118 @@
   });
   filterTodoBtn.addEventListener("click", function () {
     state.filterTodo = !state.filterTodo; filterTodoBtn.classList.toggle("on", state.filterTodo); renderList();
+  });
+
+  /* ── 한눈에 보기 (치트시트) ── */
+  state.cheatMode = STORE.get("cheatmode", "all");
+  if (["all", "first", "full"].indexOf(state.cheatMode) < 0) state.cheatMode = "all";
+  state.cheatHideKo = STORE.get("cheathideko", "0") === "1";
+  state.revealed = {};
+  state.cheatView = [];
+
+  function maskWord(w) {
+    return String(w).split(" ").map(function (part) {
+      if (!/[A-Za-z]/.test(part)) return part;
+      if (state.cheatMode === "first") return part.charAt(0) + "_".repeat(Math.max(0, part.length - 1));
+      return "_".repeat(part.length);
+    }).join(" ");
+  }
+
+  function renderCheat() {
+    const body = $("#cheatBody");
+    const hint = $("#cheatHint");
+    const blocks = CHEAT.filter(b => state.form === "all" || b.form === state.form);
+    state.cheatView = blocks;
+
+    if (hint) {
+      hint.textContent = state.cheatMode === "all"
+        ? "형식 → 의미 묶음 → 동사 순서로 한 장에 모았어요. 단어를 탭하면 발음이 나오고, 묶음 끝 🔊는 그 묶음 전체를 읽어 줘요."
+        : "단어를 탭하면 그 단어만 정답이 보이고, 다시 탭하면 가려져요. 묶음 끝 🔊는 정답 발음을 들려줘요.";
+    }
+
+    if (!blocks.length) {
+      body.innerHTML = '<div class="cheat-empty">이 형식에 등록된 동사가 없어요</div>';
+      return;
+    }
+
+    let html = "";
+    let lastTitle = "";
+    blocks.forEach(function (b, bi) {
+      const showHead = b.title !== lastTitle;
+      lastTitle = b.title;
+      html += '<div class="cblock ' + b.form + '">';
+      if (showHead) {
+        html += '<div class="cb-head"><span>' + esc(b.title) + "</span>" +
+          (!b.section ? '<span class="cb-sub">' + esc(b.sub) + "</span>" : "") +
+          '<span class="cb-abbr">' + esc(b.abbr || FORM_MAP[b.form].abbr) + "</span></div>";
+      }
+      if (b.section) html += '<div class="cb-subline">' + esc(b.sub) + "</div>";
+
+      b.groups.forEach(function (g, gi) {
+        html += '<div class="cheat-group">';
+        if (g.ko && !state.cheatHideKo) html += '<span class="cg-ko">' + esc(g.ko) + "</span>";
+        g.words.forEach(function (w, wi) {
+          const key = bi + "|" + gi + "|" + wi;
+          const rev = !!state.revealed[key] && state.cheatMode !== "all";
+          const txt = state.cheatMode === "all" || rev ? w : maskWord(w);
+          html += '<button class="cw' + (rev ? " rev" : "") + '" type="button" data-k="' + key +
+            '" data-w="' + esc(w) + '">' + esc(txt) + "</button>";
+        });
+        html += '<button class="cg-speak" type="button" data-bi="' + bi + '" data-gi="' + gi +
+          '" title="이 묶음 발음 듣기">🔊</button>';
+        html += "</div>";
+      });
+      html += "</div>";
+    });
+    body.innerHTML = html;
+  }
+
+  function setCheatMode(mode) {
+    state.cheatMode = mode;
+    STORE.set("cheatmode", mode);
+    state.revealed = {};
+    $("#cheatAllBtn").classList.toggle("on", mode === "all");
+    $("#cheatFirstBtn").classList.toggle("on", mode === "first");
+    $("#cheatFullBtn").classList.toggle("on", mode === "full");
+    $("#cheatResetBtn").style.display = mode === "all" ? "none" : "";
+    renderCheat();
+  }
+
+  $("#cheatAllBtn").addEventListener("click", function () { setCheatMode("all"); });
+  $("#cheatFirstBtn").addEventListener("click", function () { setCheatMode("first"); });
+  $("#cheatFullBtn").addEventListener("click", function () { setCheatMode("full"); });
+  $("#cheatResetBtn").addEventListener("click", function () {
+    state.revealed = {};
+    stopAudio();
+    renderCheat();
+  });
+  $("#cheatKoBtn").addEventListener("click", function () {
+    state.cheatHideKo = !state.cheatHideKo;
+    STORE.set("cheathideko", state.cheatHideKo ? "1" : "0");
+    $("#cheatKoBtn").classList.toggle("on", state.cheatHideKo);
+    renderCheat();
+  });
+
+  $("#cheatBody").addEventListener("click", function (e) {
+    const spk = e.target.closest(".cg-speak");
+    if (spk) {
+      const b = state.cheatView[+spk.dataset.bi];
+      if (!b) return;
+      const g = b.groups[+spk.dataset.gi];
+      if (!g) return;
+      playFiles(g.words.map(audioFor), spk);
+      return;
+    }
+    const chip = e.target.closest(".cw");
+    if (!chip) return;
+    const w = chip.dataset.w;
+    if (state.cheatMode === "all") { playFiles([audioFor(w)], chip); return; }
+    const k = chip.dataset.k;
+    const now = !state.revealed[k];
+    if (now) state.revealed[k] = 1; else delete state.revealed[k];
+    chip.textContent = now ? w : maskWord(w);
+    chip.classList.toggle("rev", now);
+    if (now) playFiles([audioFor(w)], chip);
   });
 
   /* ── flashcards ── */
@@ -572,6 +687,8 @@
       btn.classList.add("active");
       $("#panel-" + btn.dataset.tab).classList.add("active");
       stopAudio();
+      document.body.classList.toggle("cheat-on", btn.dataset.tab === "cheat");
+      if (btn.dataset.tab === "cheat") { renderCheat(); }
       if (btn.dataset.tab === "list") { renderList(); }
       if (btn.dataset.tab === "card") { buildDeck(); renderCard(); }
       if (btn.dataset.tab === "quiz") { startQuiz(); }
@@ -614,6 +731,9 @@
   renderSummary();
   updateProgress();
   renderList();
+  setCheatMode(state.cheatMode);
+  $("#cheatKoBtn").classList.toggle("on", state.cheatHideKo);
+  document.body.classList.add("cheat-on");
   setFcMode(state.fcMode);
   buildDeck();
   renderCard();

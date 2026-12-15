@@ -1,5 +1,5 @@
-/* 영어 문장 형식별 동사 정리 — PDF 4쪽 전체 반영
-   항목 49개 / 동사 66개
+/* 영어 문장 형식별 동사 정리 — PDF 4쪽 전체 반영 (+ 동사원형 목적보어 help 보완)
+   항목 50개 / 동사 67개
    form: f1 | f2 | f4 | f5a | f5b
 */
 const FORMS = [
@@ -60,13 +60,13 @@ const FORMS = [
   },
   {
     key: "f5b",
-    label: "5형식(to부정사)",
-    tab: "5형식 · to부정사",
+    label: "5형식(목적보어)",
+    tab: "5형식 · 목적보어",
     structure: "주어 + 동사 + 목적어 + 목적격 보어 (S + V + O + OC)",
     abbr: "S + V + O + OC",
     desc: "목적격 보어가 목적어의 상태나 행동을 설명",
-    sub: "B. to부정사 목적격 보어",
-    tip: "요청 · 권고 · 예상 · 가능 · 설득 — 목적어 뒤에 to부정사가 오는 동사들이에요.",
+    sub: "B. to부정사 / 동사원형 목적격 보어",
+    tip: "요청 · 권고 · 예상 · 가능 · 설득은 목적어 뒤에 to부정사, help는 동사원형이 와요.",
     example: null,
     check: "목적어 + 목적격 보어"
   }
@@ -133,7 +133,63 @@ const VERBS = [
   { id: "f5b-03", form: "f5b", cat: "권고하다", en: ["invite", "urge"], ko: "초대하다 / 촉구하다" },
   { id: "f5b-04", form: "f5b", cat: "예상하다", en: ["expect"], ko: "기대하다, 예상하다" },
   { id: "f5b-05", form: "f5b", cat: "가능하게 하다", en: ["allow", "permit", "enable"], ko: "허락하다 / 허가하다 / 가능하게 하다" },
-  { id: "f5b-06", form: "f5b", cat: "설득하다", en: ["persuade"], ko: "설득하다" }
+  { id: "f5b-06", form: "f5b", cat: "설득하다", en: ["persuade"], ko: "설득하다" },
+  { id: "f5b-07", form: "f5b", cat: "동사원형 목적보어", en: ["help"], ko: "돕다, ~하게 하다", note: "원본 정리에 없던 5형식 동사원형 목적보어 동사라 보완해 넣었어요." }
+];
+
+/* ── 한눈에 보기(치트시트): 형식 → 의미 묶음 → 동사 ── */
+const CHEAT = [
+  {
+    form: "f1", title: "1형식", sub: "자동사", abbr: "S + V",
+    groups: [
+      { ko: "일하다·기능하다", words: ["work", "act", "function"] },
+      { ko: "발생하다·나타나다", words: ["happen", "take place", "occur", "emerge", "arise", "recur"] },
+      { ko: "나타나다 / 사라지다", words: ["appear", "disappear"] },
+      { ko: "이동·진행·도착", words: ["go", "come", "proceed", "arrive", "commute"] },
+      { ko: "오르다 / 떨어지다", words: ["rise", "fall"] },
+      { ko: "살다·거주·존재·머무르다", words: ["live", "reside", "exist", "stay"] },
+      { ko: "지속·만료·남다", words: ["last", "expire", "linger"] },
+      { ko: "다르다·다양하다", words: ["differ", "vary"] },
+      { ko: "번영하다", words: ["thrive", "prosper", "flourish"] }
+    ]
+  },
+  {
+    form: "f2", title: "2형식", sub: "불완전자동사", abbr: "S + V + C",
+    groups: [
+      { ko: "상태·변화 (~이다 / ~이 되다)", words: ["be", "become"] },
+      { ko: "유지 (~한 상태로 남다)", words: ["remain", "stay"] },
+      { ko: "~처럼 보이다·느껴지다·판명되다", words: ["seem", "look", "feel", "appear", "prove"] }
+    ]
+  },
+  {
+    form: "f4", title: "4형식", sub: "수여동사", abbr: "S + V + IO + DO",
+    groups: [
+      { ko: "주다·보내다·제공·빌려주다·보여주다", words: ["give", "send", "offer", "lend", "show"] },
+      { ko: "수여·허가·획득·할당·발급", words: ["award", "grant", "win", "assign", "issue"] }
+    ]
+  },
+  {
+    form: "f5a", title: "5형식", sub: "① 형용사 목적보어 (M.L.C.K.F)", section: true, abbr: "S + V + O + OC",
+    groups: [
+      { ko: null, words: ["make", "leave", "consider", "keep", "find"] }
+    ]
+  },
+  {
+    form: "f5b", title: "5형식", sub: "② to부정사 목적보어", section: true,
+    groups: [
+      { ko: "요청하다", words: ["ask", "request", "require"] },
+      { ko: "권고하다", words: ["encourage", "advise", "invite", "urge"] },
+      { ko: "예상하다", words: ["expect"] },
+      { ko: "가능하게 하다", words: ["allow", "permit", "enable"] },
+      { ko: "설득하다", words: ["persuade"] }
+    ]
+  },
+  {
+    form: "f5b", title: "5형식", sub: "③ 동사원형 목적보어", section: true,
+    groups: [
+      { ko: null, words: ["help"] }
+    ]
+  }
 ];
 
 /* 마지막 암기 체크 (PDF 4쪽) */
