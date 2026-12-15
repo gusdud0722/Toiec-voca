@@ -343,8 +343,8 @@
           const key = bi + "|" + gi + "|" + wi;
           const rev = !!state.revealed[key] && state.cheatMode !== "all";
           const txt = state.cheatMode === "all" || rev ? w : maskWord(w);
-          html += '<button class="cw' + (rev ? " rev" : "") + '" type="button" data-k="' + key +
-            '" data-w="' + esc(w) + '">' + esc(txt) + "</button>";
+          html += '<button class="cw' + (rev ? " rev" : (state.cheatMode === "all" ? "" : " blank")) +
+            '" type="button" data-k="' + key + '" data-w="' + esc(w) + '">' + esc(txt) + "</button>";
         });
         html += '<button class="cg-speak" type="button" data-bi="' + bi + '" data-gi="' + gi +
           '" title="이 묶음 발음 듣기">🔊</button>';
@@ -400,6 +400,7 @@
     if (now) state.revealed[k] = 1; else delete state.revealed[k];
     chip.textContent = now ? w : maskWord(w);
     chip.classList.toggle("rev", now);
+    chip.classList.toggle("blank", !now);
     if (now) playFiles([audioFor(w)], chip);
   });
 
