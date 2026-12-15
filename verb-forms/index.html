@@ -252,8 +252,14 @@
   body.cheat-on .top-card { padding: 10px 12px 11px; margin-bottom: 8px; }
   body.cheat-on .sound-tip { display: none; }
   body.cheat-on .progress-wrap { margin-top: 8px; }
-  body.cheat-on .form-tabs { margin-bottom: 8px; }
+  body.cheat-on .progress-bar { height: 6px; }
+  body.cheat-on .form-tabs { margin-bottom: 8px; gap: 5px; }
+  body.cheat-on .form-tab { padding: 6px 3px; font-size: 11.5px; }
+  body.cheat-on .form-tab .n { font-size: 9px; margin-top: 1px; }
   body.cheat-on .tabs { margin-bottom: 8px; }
+  body.cheat-on .tab-btn { padding: 8px 3px; font-size: 12.5px; }
+  body.cheat-on .controls { gap: 5px; margin-bottom: 8px; }
+  body.cheat-on .chip { font-size: 11.5px; padding: 5px 10px; }
   body.cheat-on .title-wrap p { display: none; }
 
   .cheat-wrap {
@@ -274,19 +280,20 @@
   .cb-head .cb-sub { font-size: 11px; font-weight: 700; color: var(--text-sub); }
   .cb-head .cb-abbr { font-size: 9.5px; font-weight: 700; color: var(--fc); opacity: 0.6; margin-left: auto; letter-spacing: 0.2px; }
   .cb-subline { font-size: 12px; font-weight: 800; color: var(--text); margin: 7px 0 2px; }
-  .cheat-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 7px; padding: 1px 0 1px 2px; }
-  .cg-ko { font-size: 11.5px; font-weight: 600; color: var(--text-sub); word-break: keep-all; }
+  .cheat-group { display: block; padding: 1px 0 1px 2px; line-height: 1.7; }
+  .cg-ko { font-size: 11.5px; font-weight: 600; color: var(--text-sub); word-break: keep-all; margin-right: 4px; }
   .cg-ko::after { content: ":"; }
   .cw {
+    display: inline-block;
     font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
-    font-size: 12.5px; font-weight: 700;
+    font-size: 12px; font-weight: 700;
     color: var(--fc);
     background: transparent;
-    border: 0; padding: 1px 2px; border-radius: 5px;
-    cursor: pointer; letter-spacing: 0.2px; line-height: 1.5;
+    border: 0; padding: 0 2px; margin-right: 3px; border-radius: 4px;
+    cursor: pointer; letter-spacing: 0; line-height: 1.6;
   }
   .cw.rev { background: var(--fc-soft); }
-  .cg-speak { border: 0; background: transparent; font-size: 10px; padding: 1px 2px; cursor: pointer; opacity: 0.45; line-height: 1; }
+  .cg-speak { display: inline-block; border: 0; background: transparent; font-size: 9px; padding: 0 2px; cursor: pointer; opacity: 0.4; line-height: 1; }
   .cg-speak.playing { opacity: 1; }
   .cheat-empty { text-align: center; color: var(--text-sub); font-size: 13px; padding: 22px 6px; }
 
