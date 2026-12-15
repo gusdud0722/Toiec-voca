@@ -313,9 +313,10 @@
     state.cheatView = blocks;
 
     if (hint) {
-      hint.textContent = state.cheatMode === "all"
+      const scopeNote = state.form === "all" ? "" : "지금은 ‘" + FORM_MAP[state.form].label + "’만 보고 있어요. 위의 ‘전체’를 누르면 모든 형식이 한 번에 보여요. ";
+      hint.textContent = scopeNote + (state.cheatMode === "all"
         ? "형식 → 의미 묶음 → 동사 순서로 한 장에 모았어요. 단어를 탭하면 발음이 나오고, 묶음 끝 🔊는 그 묶음 전체를 읽어 줘요."
-        : "단어를 탭하면 그 단어만 정답이 보이고, 다시 탭하면 가려져요. 묶음 끝 🔊는 정답 발음을 들려줘요.";
+        : "단어를 탭하면 그 단어만 정답이 보이고, 다시 탭하면 가려져요. 묶음 끝 🔊는 정답 발음을 들려줘요.");
     }
 
     if (!blocks.length) {
