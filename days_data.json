@@ -1538,6 +1538,707 @@
      "en": "Fill (in) out a survey = complete a questionnaire",
      "ko": "설문조사를 작성하다"
     }
+   ],
+   "collocations": [
+    {
+     "k": "1-on",
+     "w": 1,
+     "word": "Reliant",
+     "after": "",
+     "ans": "on",
+     "g": "on",
+     "ko": "~에 의존적인",
+     "note": "형용사 reliant는 항상 on / upon과 짝. 동의어 dependent도 on / upon. reliable(믿을 만한)과 뜻이 다름!",
+     "syn": [
+      "dependent on / upon"
+     ],
+     "show": "on / upon"
+    },
+    {
+     "k": "21-on",
+     "w": 21,
+     "word": "Collaborate",
+     "after": "a project",
+     "ans": "on",
+     "g": "on",
+     "ko": "~에 관해 협력하다",
+     "note": "사람과는 with, 주제·프로젝트에 관해서는 on: collaborate with A on B.",
+     "pair": "collaborate",
+     "pairNote": "Collaborate with + 사람(~와 협력) vs Collaborate on + 주제(~에 관해 협력)."
+    },
+    {
+     "k": "9-in",
+     "w": 9,
+     "word": "Participate",
+     "after": "the meeting",
+     "ans": "in",
+     "g": "in",
+     "ko": "참석하다",
+     "note": "participate in = take part in (in 유지). attend는 타동사라 attend a meeting (전치사 X).",
+     "syn": [
+      "take part in",
+      "attend"
+     ]
+    },
+    {
+     "k": "10-in",
+     "w": 10,
+     "word": "Succeed",
+     "after": "the test",
+     "ans": "in",
+     "g": "in",
+     "ko": "~에서 성공하다",
+     "note": "be successful in ~ing 형태로도 출제. 뒤에 '성공한 일'이 오면 in.",
+     "pair": "succeed",
+     "pairNote": "Succeed in(성공하다) vs Succeed to(계승하다). 뒤에 오는 대상이 성공한 일이면 in, 자리·직책이면 to."
+    },
+    {
+     "k": "35-in",
+     "w": 35,
+     "word": "Be engaged",
+     "after": "the project",
+     "ans": "in",
+     "g": "in",
+     "ko": "~에 종사하다",
+     "note": "be engaged in ~ (~에 종사·관여). be engaged to ~ (~와 약혼)와 구분."
+    },
+    {
+     "k": "45-in",
+     "w": 45,
+     "word": "Specialize",
+     "after": "tax law",
+     "ans": "in",
+     "g": "in",
+     "ko": "~을 전문으로 하다",
+     "note": "specialize in ~ (~을 전문). specialist in ~ / expertise in ~과 함께 기억."
+    },
+    {
+     "k": "50-in",
+     "w": 50,
+     "word": "Come",
+     "after": "three colors",
+     "ans": "in",
+     "g": "in",
+     "ko": "~의 색상·사이즈로 (상품이) 나오다",
+     "note": "상품이 '~ 색·사이즈로 나오다' → come in + 색상 / 사이즈.",
+     "pair": "come",
+     "pairNote": "Come in(색상·사이즈로 나오다) vs Come with(~와 함께 나오다) vs Come up with(생각해 내다)."
+    },
+    {
+     "k": "52-in",
+     "w": 52,
+     "word": "Result",
+     "after": "the accident",
+     "ans": "in",
+     "g": "in",
+     "ko": "~(결과) 야기하다",
+     "note": "in 뒤에는 결과, from 뒤에는 원인! A results in B = A가 B를 낳다.",
+     "pair": "result",
+     "pairNote": "Result in(결과를 낳다) vs Result from(원인이 되다). in 뒤 = 결과, from 뒤 = 원인."
+    },
+    {
+     "k": "54-in",
+     "w": 54,
+     "word": "Graduate",
+     "after": "engineering",
+     "ans": "in",
+     "g": "in",
+     "ko": "~을 전공으로 졸업하다",
+     "note": "graduate in + 전공 / graduate from + 학교. 순서: graduate from college in English.",
+     "pair": "graduate",
+     "pairNote": "Graduate from + 학교(졸업) vs Graduate in + 전공(전공으로 졸업)."
+    },
+    {
+     "k": "8-to",
+     "w": 8,
+     "word": "Reply",
+     "after": "the email",
+     "ans": "to",
+     "g": "to",
+     "ko": "응답하다, 대답하다",
+     "note": "동의어 모두 to와 짝: respond to / react to. reply는 자동사라 reply to ~ (reply the email X).",
+     "syn": [
+      "respond to",
+      "react to"
+     ]
+    },
+    {
+     "k": "11-to",
+     "w": 11,
+     "word": "Succeed",
+     "after": "the throne",
+     "ans": "to",
+     "g": "to",
+     "ko": "~을 이어가다, 계승하다",
+     "note": "자리·직책·재산을 '잇다' → succeed to ~ (succeed to the throne).",
+     "pair": "succeed",
+     "pairNote": "Succeed in(성공하다) vs Succeed to(계승하다). '성공'이면 in, '자리·직책 이어받기'면 to."
+    },
+    {
+     "k": "15-to",
+     "w": 15,
+     "word": "Object",
+     "after": "the proposal",
+     "ans": "to",
+     "g": "to",
+     "ko": "반대하다",
+     "note": "object to ~ (to는 전치사 → object to holding). oppose는 타동사라 oppose the plan (전치사 X).",
+     "syn": [
+      "oppose"
+     ]
+    },
+    {
+     "k": "17-to",
+     "w": 17,
+     "word": "Be dedicated",
+     "after": "+ 명사",
+     "ans": "to",
+     "g": "to",
+     "ko": "~에 전념하다, 헌신하다",
+     "note": "to는 전치사! 뒤에 명사 / 동명사(~ing). be dedicated to helping (~ing).",
+     "syn": [
+      "be committed to",
+      "be devoted to"
+     ]
+    },
+    {
+     "k": "20-to",
+     "w": 20,
+     "word": "Refer",
+     "after": "the manual",
+     "ans": "to",
+     "g": "to",
+     "ko": "참조하다, 추천하다",
+     "note": "refer to ~ (~을 참조·언급·추천). refer to A as B (A를 B로 부르다)."
+    },
+    {
+     "k": "22-to",
+     "w": 22,
+     "word": "Apply",
+     "after": "all employees",
+     "ans": "to",
+     "g": "to",
+     "ko": "~에 적용하다",
+     "note": "규칙이 '사람·대상에 적용' → apply to. apply A to B (A를 B에 적용하다)도 to.",
+     "pair": "apply",
+     "pairNote": "Apply to(적용하다·~에 해당하다) vs Apply for(지원하다·신청하다). '적용'이면 to, '지원'이면 for."
+    },
+    {
+     "k": "27-to",
+     "w": 27,
+     "word": "Be subject",
+     "after": "+ 명사",
+     "ans": "to",
+     "g": "to",
+     "ko": "~되기 쉽다",
+     "note": "be subject to + 명사 (~되기 쉽다·~을 받기 쉽다). to는 전치사."
+    },
+    {
+     "k": "28-to",
+     "w": 28,
+     "word": "Be entitled",
+     "after": "+ 동사원형",
+     "ans": "to",
+     "g": "to",
+     "ko": "~에 대해 자격이 있다",
+     "note": "be entitled to + 명사(~을 받을 자격) / + 동사원형(~할 자격)."
+    },
+    {
+     "k": "29-to",
+     "w": 29,
+     "word": "Be accessible",
+     "after": "+ 명사",
+     "ans": "to",
+     "g": "to",
+     "ko": "~에서 가깝다",
+     "note": "be accessible to ~ (~에서 접근 가능·가깝다). have access to ~와 함께."
+    },
+    {
+     "k": "31-to",
+     "w": 31,
+     "word": "Be pleased",
+     "after": "hear the news",
+     "ans": "to",
+     "g": "to",
+     "ko": "~하게 되어 기쁘다",
+     "note": "be pleased to + 동사원형 (be pleased to help).",
+     "pair": "pleased",
+     "pairNote": "Be pleased with + 명사(~에 만족·기뻐하다) vs Be pleased to + 동사원형(~하게 되어 기쁘다)."
+    },
+    {
+     "k": "40-to",
+     "w": 40,
+     "word": "Proceed",
+     "after": "the next step",
+     "ans": "to",
+     "g": "to",
+     "ko": "~로 나아가다",
+     "note": "proceed to + 장소·단계 (~로 나아가다). Day 8 'Proceed to = head to = go to'.",
+     "pair": "proceed",
+     "pairNote": "Proceed with(일·계획을 진행하다) vs Proceed to(다음 장소·단계로 나아가다)."
+    },
+    {
+     "k": "41-to",
+     "w": 41,
+     "word": "Consent",
+     "after": "the change",
+     "ans": "to",
+     "g": "to",
+     "ko": "동의하다",
+     "note": "consent to ~ (to는 전치사 → consent to doing). written consent(서면 동의, Day 6)도 to."
+    },
+    {
+     "k": "42-to",
+     "w": 42,
+     "word": "Contribute",
+     "after": "the success",
+     "ans": "to",
+     "g": "to",
+     "ko": "기여하다",
+     "note": "자·타 모두 성립: contribute to ~ / contribute A to B. contribution(명사)도 to."
+    },
+    {
+     "k": "43-to",
+     "w": 43,
+     "word": "Belong",
+     "after": "the team",
+     "ans": "to",
+     "g": "to",
+     "ko": "~에 속하다",
+     "note": "belong to ~ (~에 속·소유되다). 진행형(be belonging)은 쓰지 않음."
+    },
+    {
+     "k": "46-to",
+     "w": 46,
+     "word": "Have access",
+     "after": "+ 명사",
+     "ans": "to",
+     "g": "to",
+     "ko": "~을 접속하다",
+     "note": "access는 불가산 명사 → have access to ~ (~에 접근·접속)."
+    },
+    {
+     "k": "48-to",
+     "w": 48,
+     "word": "Subscribe",
+     "after": "the newsletter",
+     "ans": "to",
+     "g": "to",
+     "ko": "~을 구독하다",
+     "note": "subscribe to ~ (~을 구독·동의). subscription(명사)도 to."
+    },
+    {
+     "k": "49-to",
+     "w": 49,
+     "word": "Make adjustment",
+     "after": "+ 명사",
+     "ans": "to",
+     "g": "to",
+     "ko": "수정하다",
+     "note": "make an adjustment to ~ (~을 수정). adjust to ~ (~에 적응·조정)도 to."
+    },
+    {
+     "k": "14-with",
+     "w": 14,
+     "word": "Comply",
+     "after": "the rules",
+     "ans": "with",
+     "g": "with",
+     "ko": "~을 준수하다, 따르다",
+     "note": "동의어마다 짝이 다름! comply with / conform to / adhere to / abide by / stick to. observe는 타동사 (observe the rules).",
+     "syn": [
+      "conform to",
+      "adhere to",
+      "abide by",
+      "stick to"
+     ]
+    },
+    {
+     "k": "16-with",
+     "w": 16,
+     "word": "Interfere",
+     "after": "the signal",
+     "ans": "with",
+     "g": "with",
+     "ko": "~을 방해하다",
+     "note": "interfere with ~ (~을 방해). interfere in ~ (~에 간섭·개입)와 구분."
+    },
+    {
+     "k": "21-with",
+     "w": 21,
+     "word": "Collaborate",
+     "after": "a partner",
+     "ans": "with",
+     "g": "with",
+     "ko": "~와 협력하다",
+     "note": "협력하는 상대(사람·회사) → with. 주제·프로젝트 → on (collaborate with A on B).",
+     "pair": "collaborate",
+     "pairNote": "Collaborate with + 사람(~와 협력) vs Collaborate on + 주제(~에 관해 협력)."
+    },
+    {
+     "k": "30-with",
+     "w": 30,
+     "word": "Be familiar",
+     "after": "the software",
+     "ans": "with",
+     "g": "with",
+     "ko": "~를 잘 알다",
+     "note": "사람이 '~을 잘 알다' → be familiar with ~. be familiar to ~ (~에게 익숙하다)와 구분."
+    },
+    {
+     "k": "31-with",
+     "w": 31,
+     "word": "Be pleased",
+     "after": "the results",
+     "ans": "with",
+     "g": "with",
+     "ko": "~에 기뻐하다",
+     "note": "be pleased with + 명사 (~에 만족·기뻐하다).",
+     "pair": "pleased",
+     "pairNote": "Be pleased with + 명사(~에 만족·기뻐하다) vs Be pleased to + 동사원형(~하게 되어 기쁘다)."
+    },
+    {
+     "k": "32-with",
+     "w": 32,
+     "word": "Be equipped",
+     "after": "a kitchen",
+     "ans": "with",
+     "g": "with",
+     "ko": "~를 갖추고 있다",
+     "note": "be equipped with ~ (~를 갖추다). be equipped to + 동사원형 (~할 준비가 되다)과 구분."
+    },
+    {
+     "k": "33-with",
+     "w": 33,
+     "word": "Be compliant",
+     "after": "the law",
+     "ans": "with",
+     "g": "with",
+     "ko": "~을 준수하다",
+     "note": "동사 comply with ↔ 형용사 be compliant with. 둘 다 with.",
+     "syn": [
+      "comply with"
+     ]
+    },
+    {
+     "k": "34-with",
+     "w": 34,
+     "word": "Be faced",
+     "after": "a challenge",
+     "ans": "with",
+     "g": "with",
+     "ko": "~에 직면하다",
+     "note": "be faced with ~ (~에 직면). face ~ (전치사 없이 face a problem)도 가능."
+    },
+    {
+     "k": "39-with",
+     "w": 39,
+     "word": "Proceed",
+     "after": "the plan",
+     "ans": "with",
+     "g": "with",
+     "ko": "진행하다",
+     "note": "proceed with + 일·계획 (계속 진행하다).",
+     "pair": "proceed",
+     "pairNote": "Proceed with(일·계획을 진행하다) vs Proceed to(다음 장소·단계로 나아가다)."
+    },
+    {
+     "k": "51-with",
+     "w": 51,
+     "word": "Come",
+     "after": "a charger",
+     "ans": "with",
+     "g": "with",
+     "ko": "~와 함께 (상품이) 나오다",
+     "note": "상품에 '~가 함께 딸려 있다' → come with ~.",
+     "pair": "come",
+     "pairNote": "Come in(색상·사이즈로 나오다) vs Come with(~와 함께 나오다) vs Come up with(생각해 내다)."
+    },
+    {
+     "k": "55-with",
+     "w": 55,
+     "word": "Coincide",
+     "after": "the holiday",
+     "ans": "with",
+     "g": "with",
+     "ko": "~와 일치하다",
+     "note": "coincide with ~ (~와 동시에 일어나다·일치하다)."
+    },
+    {
+     "k": "23-for",
+     "w": 23,
+     "word": "Apply",
+     "after": "the position",
+     "ans": "for",
+     "g": "for",
+     "ko": "지원하다, 신청하다",
+     "note": "직업·자리·과정에 '지원' → apply for ~.",
+     "pair": "apply",
+     "pairNote": "Apply to(적용하다·~에 해당하다) vs Apply for(지원하다·신청하다). '지원'이면 for, '적용'이면 to."
+    },
+    {
+     "k": "24-for",
+     "w": 24,
+     "word": "Account",
+     "after": "the cost",
+     "ans": "for",
+     "g": "for",
+     "ko": "~을 설명하다, 차지하다",
+     "note": "account for = ~을 설명하다 / (비율을) 차지하다. on account of(~때문에)와 구분."
+    },
+    {
+     "k": "47-for",
+     "w": 47,
+     "word": "Look",
+     "after": "a document",
+     "ans": "for",
+     "g": "for",
+     "ko": "찾다",
+     "note": "look for = search for (for 유지). seek는 타동사라 seek a job (전치사 X).",
+     "syn": [
+      "search for",
+      "seek"
+     ]
+    },
+    {
+     "k": "57-for",
+     "w": 57,
+     "word": "Qualify",
+     "after": "the benefit",
+     "ans": "for",
+     "g": "for",
+     "ko": "~의 자격을 얻다",
+     "note": "qualify for + 자격·혜택 (~의 자격을 얻다). be qualified for ~ (~에 자격이 있다)."
+    },
+    {
+     "k": "53-from",
+     "w": 53,
+     "word": "Result",
+     "after": "heavy rain",
+     "ans": "from",
+     "g": "from",
+     "ko": "~(원인) 때문이다",
+     "note": "from 뒤에는 원인! A results from B = A는 B 때문이다.",
+     "pair": "result",
+     "pairNote": "Result in(결과를 낳다) vs Result from(원인이 되다). in 뒤 = 결과, from 뒤 = 원인."
+    },
+    {
+     "k": "54-from",
+     "w": 54,
+     "word": "Graduate",
+     "after": "college",
+     "ans": "from",
+     "g": "from",
+     "ko": "~을 졸업하다(학교)",
+     "note": "graduate from + 학교 / graduate in + 전공.",
+     "pair": "graduate",
+     "pairNote": "Graduate from + 학교(졸업) vs Graduate in + 전공(전공으로 졸업)."
+    },
+    {
+     "k": "56-from",
+     "w": 56,
+     "word": "Refrain",
+     "after": "smoking",
+     "ans": "from",
+     "g": "from",
+     "ko": "~을 삼가다",
+     "note": "refrain from ~ (~을 삼가다). from은 전치사라 뒤에 동명사(~ing)."
+    },
+    {
+     "k": "36-about",
+     "w": 36,
+     "word": "Be concerned",
+     "after": "the delay",
+     "ans": "about",
+     "g": "about",
+     "ko": "~에 대해 걱정하다",
+     "note": "be concerned about ~ (~에 걱정·우려). be concerned with ~ (~와 관련되다)와 구분. Day 2 반복 출제.",
+     "syn": [
+      "be worried about"
+     ]
+    },
+    {
+     "k": "37-about",
+     "w": 37,
+     "word": "Inquire",
+     "after": "the schedule",
+     "ans": "about",
+     "g": "about",
+     "ko": "~에 관하여 묻다",
+     "note": "'묻다·문의하다' → inquire about ~.",
+     "pair": "inquire",
+     "pairNote": "Inquire about(질문·문의) vs Inquire into(조사). '묻다'면 about, '조사'면 into."
+    },
+    {
+     "k": "38-about",
+     "w": 38,
+     "word": "Inquire",
+     "after": "the incident",
+     "ans": "into",
+     "g": "about",
+     "ko": "~을 조사하다",
+     "note": "'조사하다' → inquire into ~ (~을 조사하다).",
+     "pair": "inquire",
+     "pairNote": "Inquire about(질문·문의) vs Inquire into(조사). '조사'면 into, '묻다'면 about."
+    },
+    {
+     "k": "18-out",
+     "w": 18,
+     "word": "Take",
+     "after": "the task",
+     "ans": "over",
+     "g": "out",
+     "ko": "(일 따위를) 맡다, 인계받다, 대신하다",
+     "note": "take over = hand over (~을 인계받다·맡다).",
+     "syn": [
+      "hand over"
+     ],
+     "pair": "take",
+     "pairNote": "Take over(인계받다·맡다) vs Take up(차지하다·새로 시작하다)."
+    },
+    {
+     "k": "19-out",
+     "w": 19,
+     "word": "Take",
+     "after": "space",
+     "ans": "up",
+     "g": "out",
+     "ko": "차지하다",
+     "note": "take up ~ (~을 차지하다·새로 시작하다).",
+     "pair": "take",
+     "pairNote": "Take over(인계받다) vs Take up(차지하다·시작하다). '공간을 차지'면 up."
+    },
+    {
+     "k": "26-out",
+     "w": 26,
+     "word": "Fill",
+     "after": "the form",
+     "ans": "out",
+     "g": "out",
+     "ko": "작성하다",
+     "note": "fill out / fill in 둘 다 가능 (fill in은 영국식). fill in for ~ (~을 대신하다, Day 4)와 구분.",
+     "syn": [
+      "fill in",
+      "complete"
+     ],
+     "show": "out (in)"
+    },
+    {
+     "k": "44-out",
+     "w": 44,
+     "word": "Dispose",
+     "after": "waste",
+     "ans": "of",
+     "g": "out",
+     "ko": "~을 제거하다",
+     "note": "dispose of ~ (~을 처리·제거). Day 8 'get rid of = discard = dispose of'."
+    },
+    {
+     "k": "59-out",
+     "w": 59,
+     "word": "Come up",
+     "after": "an idea",
+     "ans": "with",
+     "g": "out",
+     "ko": "(아이디어 등을) 생각해 내다",
+     "note": "come up with + 아이디어 (~을 생각해 내다). come with(~와 함께 나오다)와 구분.",
+     "syn": [
+      "brainstorm"
+     ],
+     "pair": "come",
+     "pairNote": "Come in(색상·사이즈로 나오다) vs Come with(~와 함께 나오다) vs Come up with(생각해 내다)."
+    },
+    {
+     "k": "60-out",
+     "w": 60,
+     "word": "Fill",
+     "after": "a survey",
+     "ans": "out",
+     "g": "out",
+     "ko": "설문조사를 작성하다",
+     "note": "fill out / fill in a survey = complete a questionnaire. #26과 같은 표현.",
+     "syn": [
+      "fill in",
+      "complete"
+     ],
+     "show": "out (in)"
+    },
+    {
+     "k": "25-before",
+     "w": 25,
+     "word": "Shortly",
+     "after": "the meeting",
+     "ans": "before",
+     "g": "etc",
+     "ko": "~ 직전에",
+     "note": "shortly before / right before = ~ 직전에. shortly는 부사, right는 강조 부사."
+    },
+    {
+     "k": "25-after",
+     "w": 25,
+     "word": "Right",
+     "after": "the meeting",
+     "ans": "after",
+     "g": "etc",
+     "ko": "~ 직후에",
+     "note": "shortly after / right after = ~ 직후에. before와 after를 바꿔 외우지 않기!"
+    }
+   ],
+   "colFormNotes": [
+    {
+     "w": 2,
+     "word": "Reliable",
+     "ko": "믿을 만한, 신뢰할 만한",
+     "tip": "reliable source / reliable customer. reliant(의존적인)와 혼동 주의."
+    },
+    {
+     "w": 3,
+     "word": "Informative",
+     "ko": "유익한",
+     "tip": "informative session (정보·강연이 유익한). information(명사)과 구분."
+    },
+    {
+     "w": 4,
+     "word": "Informed",
+     "ko": "잘 아는, 현명한",
+     "tip": "be informed of ~ (~을 통보받다) / keep someone informed (계속 알리다, Day 7)."
+    },
+    {
+     "w": 5,
+     "word": "Respective",
+     "ko": "각각의",
+     "tip": "their respective roles. respectful(공손한)과 철자·뜻 혼동 주의."
+    },
+    {
+     "w": 6,
+     "word": "Respectful",
+     "ko": "공손한",
+     "tip": "be respectful to/of 사람 (~에게 공손하다)."
+    },
+    {
+     "w": 7,
+     "word": "Repeat customer",
+     "ko": "재방문 고객",
+     "tip": "repeat + customer 결합. repeated(반복된)는 쓰지 않음."
+    },
+    {
+     "w": 12,
+     "word": "Successful",
+     "ko": "성공적인",
+     "tip": "be successful in ~ing (~하는 데 성공하다). succeed(동사)와 어형 구분."
+    },
+    {
+     "w": 13,
+     "word": "Successive",
+     "ko": "연속적인",
+     "tip": "successive years (연속된 해). successful(성공적인)과 철자 혼동 주의."
+    },
+    {
+     "w": 58,
+     "word": "Qualified",
+     "ko": "자격이 있는",
+     "tip": "be qualified for ~ (~에 자격이 있다). qualify for(~의 자격을 얻다)와 함께 기억."
+    }
    ]
   },
   {

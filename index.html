@@ -223,22 +223,27 @@
 
   /* Tabs */
   .tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
     gap: 6px;
     margin-bottom: 12px;
   }
   .tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-sub);
     font-size: 14px;
     font-weight: 600;
-    padding: 10px 6px;
+    padding: 10px 4px;
     border-radius: 12px;
     cursor: pointer;
     transition: all 0.15s;
   }
+  .tabs.col-on .tab-btn { font-size: 13px; padding: 10px 2px; }
+  .tabs.col-on .tab-btn[data-tab="col"] { color: var(--accent); border-color: var(--accent); }
+  .tabs.col-on .tab-btn[data-tab="col"].active { color: #fff; }
   .tab-btn.active {
     background: var(--accent);
     color: #fff;
@@ -494,6 +499,120 @@
   }
   .quiz-result h3 { margin: 0 0 6px; font-size: 20px; }
   .quiz-result p { margin: 0 0 14px; color: var(--text-sub); font-size: 14px; }
+
+  /* ── 짝꿍 단어 (Day 5) ── */
+  .col-wrap { max-width: 640px; margin: 0 auto; }
+  .col-head { padding: 0 2px 10px; }
+  .col-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.2px; word-break: keep-all; }
+  .col-title .col-total { font-size: 14px; font-weight: 700; color: var(--accent); margin-left: 6px; }
+  .col-desc { margin: 4px 0 0; font-size: 13.5px; color: var(--text-sub); line-height: 1.5; word-break: keep-all; }
+  .col-subtabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-bottom: 10px;
+  }
+  .col-subtab {
+    border: 0; background: transparent; color: var(--text-sub); font-family: inherit;
+    font-size: 15px; font-weight: 700; padding: 10px 6px; border-radius: 10px; cursor: pointer;
+  }
+  .col-subtab.active { background: var(--accent); color: #fff; }
+  .col-mode-controls { margin-bottom: 6px; }
+  .col-mode-controls .chip, .col-group-controls .chip { font-size: 13px; padding: 7px 12px; }
+  .col-group-controls { margin-bottom: 10px; }
+  .col-group-controls .pair-chip.on { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+  .col-sheet {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 14px 12px 16px; box-shadow: var(--shadow);
+  }
+  .col-group { margin-bottom: 18px; }
+  .col-group:last-child { margin-bottom: 0; }
+  .col-group-head {
+    display: flex; align-items: baseline; gap: 4px 8px; flex-wrap: wrap;
+    padding: 0 2px 6px; border-bottom: 2px solid var(--accent-soft); margin-bottom: 9px;
+  }
+  .col-group-label { font-size: 17px; font-weight: 800; color: var(--accent); letter-spacing: -0.1px; }
+  .col-group-desc { font-size: 13px; font-weight: 600; color: var(--text-sub); }
+  .col-group-n { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--text-sub); white-space: nowrap; }
+  .col-item {
+    border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px;
+    margin-bottom: 8px; background: var(--surface);
+  }
+  .col-item:last-child { margin-bottom: 0; }
+  .col-item.paired { border-left: 4px solid var(--amber); }
+  .col-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+  .col-num { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+  .col-word { font-size: 16px; font-weight: 800; letter-spacing: -0.1px; overflow-wrap: anywhere; }
+  .col-blank {
+    font-family: inherit; font-size: 16px; font-weight: 800; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid transparent; border-radius: 8px;
+    padding: 1px 8px; cursor: pointer; line-height: 1.35;
+  }
+  .col-blank.blank {
+    color: var(--text-sub); background: var(--surface-sub);
+    border: 1px dashed var(--text-sub); letter-spacing: 1px;
+  }
+  .col-blank:active { transform: scale(0.97); }
+  .col-tail { font-size: 15px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+  .col-line .col-speak { margin-left: auto; flex-shrink: 0; width: 34px; height: 34px; }
+  .col-ko {
+    margin-top: 5px; font-size: 14px; font-weight: 600; color: var(--text-sub);
+    word-break: keep-all; display: inline-block; border-radius: 6px; padding: 0 2px; cursor: pointer;
+  }
+  .col-ko.hidden-ko { background: var(--surface-sub); color: transparent !important; user-select: none; padding: 0 8px; }
+  .col-extra { margin-top: 5px; }
+  .col-syn { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--green); line-height: 1.5; word-break: keep-all; }
+  .col-note { margin: 3px 0 0; font-size: 13.5px; color: var(--text-sub); line-height: 1.55; word-break: keep-all; }
+  .col-note.col-pairnote { color: var(--amber); font-weight: 700; }
+  .col-notes { margin-top: 4px; border-top: 1px dashed var(--border); padding-top: 12px; }
+  .col-notes-title { margin: 0 0 4px; font-size: 15.5px; font-weight: 800; word-break: keep-all; }
+  .col-notes-sub { margin: 0 0 8px; font-size: 13.5px; color: var(--text-sub); line-height: 1.5; word-break: keep-all; }
+  .col-note-item { border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; margin-bottom: 6px; }
+  .col-note-item:last-child { margin-bottom: 0; }
+  .col-note-word { font-size: 15px; font-weight: 800; }
+  .col-note-word span { font-size: 13.5px; font-weight: 600; color: var(--text-sub); margin-left: 6px; }
+  .col-note-tip { margin: 2px 0 0; font-size: 13.5px; color: var(--text-sub); line-height: 1.5; word-break: keep-all; }
+
+  /* 짝꿍 퀴즈 */
+  .colq-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text-sub); }
+  .colq-bar { height: 6px; background: var(--surface-sub); border-radius: 99px; overflow: hidden; margin: 6px 0 14px; }
+  .colq-bar > div { height: 100%; background: var(--accent); width: 0%; transition: width 0.2s ease; }
+  .colq-prompt { text-align: center; padding: 4px 0 14px; }
+  .colq-sentence { font-size: 22px; font-weight: 800; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .colq-blank {
+    display: inline-block; min-width: 60px; padding: 1px 10px; border-radius: 10px;
+    background: var(--accent-soft); color: var(--accent); border: 1px dashed var(--accent);
+  }
+  .colq-ko { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--text-sub); word-break: keep-all; }
+  .colq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .colq-opt {
+    border: 1.5px solid var(--border); background: var(--surface-sub); color: var(--text);
+    font-family: inherit; font-size: 17px; font-weight: 800; padding: 15px 8px;
+    border-radius: 14px; cursor: pointer;
+  }
+  .colq-opt.correct { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .colq-opt.wrong { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+  .colq-opt:disabled { cursor: default; }
+  .colq-feedback {
+    display: none; margin-top: 12px; border-radius: 14px; padding: 12px 13px;
+    font-size: 14px; line-height: 1.55; word-break: keep-all;
+  }
+  .colq-feedback.show { display: block; }
+  .colq-feedback.ok { background: var(--green-soft); border: 1px solid var(--green); }
+  .colq-feedback.ng { background: var(--red-soft); border: 1px solid var(--red); }
+  .colq-fb-head { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .colq-feedback.ok .colq-fb-head { color: var(--green); }
+  .colq-feedback.ng .colq-fb-head { color: var(--red); }
+  .colq-fb-ans { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .colq-fb-line { margin: 3px 0 0; color: var(--text); }
+  .colq-fb-syn { color: var(--green); font-weight: 700; }
+  .colq-fb-pair { color: var(--amber); font-weight: 700; }
+  .colq-next {
+    margin-top: 12px; width: 100%; border: 0; border-radius: 14px; background: var(--accent);
+    color: #fff; font-family: inherit; font-size: 16px; font-weight: 800; padding: 14px 10px; cursor: pointer;
+  }
+  .colq-result { text-align: center; padding: 10px 4px 4px; }
+  .colq-result h3 { margin: 6px 0 6px; font-size: 19px; }
+  .colq-result p { margin: 0 0 14px; font-size: 14px; color: var(--text-sub); word-break: keep-all; }
+  .colq-score-big { font-size: 30px; font-weight: 800; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -536,10 +655,11 @@
     </div>
   </div>
 
-  <div class="tabs">
+  <div class="tabs" id="tabsBar">
     <button class="tab-btn active" data-tab="list" id="tabListBtn">전체 60개</button>
     <button class="tab-btn" data-tab="card">플래시카드</button>
     <button class="tab-btn" data-tab="quiz">스피드 퀴즈</button>
+    <button class="tab-btn" data-tab="col" id="tabColBtn" style="display:none;">짝꿍 단어</button>
   </div>
 
   <!-- 1. LIST PANEL -->
@@ -595,12 +715,42 @@
       <div class="quiz-box" id="quizBox"></div>
     </div>
   </div>
+
+  <!-- 4. 짝꿍 단어 PANEL (Day 5) -->
+  <div class="panel" id="panel-col">
+    <div class="col-wrap">
+      <div class="col-head">
+        <h2 class="col-title">Day 5 짝꿍 단어 <span class="col-total" id="colCount"></span></h2>
+        <p class="col-desc">단어 뒤에 잘 오는 전치사·부사를 묶음으로 외우고, 짝꿍 퀴즈로 확인해요.</p>
+      </div>
+      <div class="col-subtabs">
+        <button class="col-subtab active" id="colViewGlance" type="button">한눈에 보기</button>
+        <button class="col-subtab" id="colViewQuiz" type="button">짝꿍 퀴즈</button>
+      </div>
+      <div id="colGlance">
+        <div class="controls col-mode-controls">
+          <button class="chip on" id="colAllBtn" type="button">전체 보기</button>
+          <button class="chip" id="colMaskPairBtn" type="button">짝꿍 가리기</button>
+          <button class="chip" id="colMaskKoBtn" type="button">뜻 가리기</button>
+        </div>
+        <div class="controls col-group-controls" id="colGroupChips"></div>
+        <div class="col-sheet" id="colSheet"></div>
+      </div>
+      <div id="colQuiz" style="display:none;">
+        <div class="controls">
+          <button class="chip" id="colRetryWrongBtn" type="button" style="display:none;">틀린 것만 다시 풀기</button>
+          <button class="chip" id="colRestartBtn" type="button">처음부터 다시</button>
+        </div>
+        <div class="quiz-box" id="colQuizBox"></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <audio id="audioPlayer" preload="auto"></audio>
 
 <script>
-const DAYS = [{"day":1,"label":"Day 1","part":"Part. 1 빈출 단어","note":"Part 1 핵심 · 사물·동작 묘사","words":[{"id":1,"en":"be propped against = lean against / on","ko":"~에 기대어 세워져 있다"},{"id":2,"en":"lean over / on / forward = bend over / down","ko":"(앞으로) 숙이다, 구부리다"},{"id":3,"en":"archway","ko":"아치형 입구"},{"id":4,"en":"pillar = column","ko":"(건물의) 기둥"},{"id":5,"en":"hold = grasp = grip = grab = clutch","ko":"잡고 있는 (상태)"},{"id":6,"en":"jot down = write down = put down","ko":"~을 쓰다, 적다"},{"id":7,"en":"podium","ko":"(연설자 등이 올라서는) 연단"},{"id":8,"en":"scattered = spread out = strewn","ko":"(여기 저기에) 흩어지다"},{"id":9,"en":"disembark = get off","ko":"(배, 비행기 등에서) 내리다 <동작>"},{"id":10,"en":"get on = get into = board","ko":"(배, 비행기 등에) 타다 <동작>"},{"id":11,"en":"squat (down) = crouch (down)","ko":"쪼그려 앉다"},{"id":12,"en":"kneel (down)","ko":"무릎을 꿇다"},{"id":13,"en":"laying bricks","ko":"벽돌을 깔고 있다"},{"id":14,"en":"ramp","ko":"경사로"},{"id":15,"en":"Pushing a wheelbarrow","ko":"손수레를 밀고 있다"},{"id":16,"en":"stool","ko":"(등받이 없는) 의자"},{"id":17,"en":"shovel","ko":"삽, 삽질하다"},{"id":18,"en":"paddle = row","ko":"노, 노를 젓다"},{"id":19,"en":"sail","ko":"(배 등이) 항해하다"},{"id":20,"en":"float","ko":"(액체 위에) 뜨다, 띄우다"},{"id":21,"en":"ferry = ship = vessel = boat","ko":"연락선, 배"},{"id":22,"en":"browse = look around","ko":"둘러보다"},{"id":23,"en":"study = examine = stare at = gaze at = inspect = admiring","ko":"~을 자세히 살펴보다"},{"id":24,"en":"artwork = painting","ko":"예술 작품, 그림"},{"id":25,"en":"windowsill = window ledge","ko":"창턱"},{"id":26,"en":"Aisle = corridor = hallway","ko":"복도"},{"id":27,"en":"Ascend = go up = climb up","ko":"(계단 등을) 오르다"},{"id":28,"en":"stair = stairway = staircase = step","ko":"계단"},{"id":29,"en":"bulletin board = display board","ko":"게시판"},{"id":30,"en":"In a row = in a line","ko":"한 줄로"},{"id":31,"en":"be mounted = be hung = be hanging","ko":"(벽 등에) 걸려 있다"},{"id":32,"en":"suspend","ko":"(천장 등에) 매달다"},{"id":33,"en":"give a presentation = deliver a presentation = make a speech = announce = address","ko":"발표하다"},{"id":34,"en":"statue = sculpture","ko":"조각상"},{"id":35,"en":"fountain","ko":"분수대"},{"id":36,"en":"cash register = checkout counter","ko":"금전 출납기, 포스기"},{"id":37,"en":"patron = customer = client = shopper","ko":"고객"},{"id":38,"en":"Cashier = clerk = attendant = employee","ko":"직원"},{"id":39,"en":"from a distance","ko":"멀리서, 먼 곳에"},{"id":40,"en":"pave","ko":"(길을) 포장하다"},{"id":41,"en":"Pavement = path = way = track = street","ko":"길, 보도"},{"id":42,"en":"Stroll = walk","ko":"걷다"},{"id":43,"en":"railing = handrail","ko":"난간"},{"id":44,"en":"wipe = polish = shine = scrub","ko":"닦다"},{"id":45,"en":"put away = put aside = set aside","ko":"(물건 등을) 치우다"},{"id":46,"en":"surround","ko":"둘러싸다"},{"id":47,"en":"load","ko":"(짐을) 싣다, (복사기 등에) 종이를 채우다"},{"id":48,"en":"piled (up) = stacked (up)","ko":"쌓여 있다"},{"id":49,"en":"shake hands","ko":"악수를 하다"},{"id":50,"en":"wave","ko":"(손, 팔 등을) 흔들다"},{"id":51,"en":"point at = point to","ko":"(손으로) 가리키다"},{"id":52,"en":"porch","ko":"현관"},{"id":53,"en":"unoccupied = empty = vacant = deserted","ko":"비어 있는"},{"id":54,"en":"lead to = run along = extend = span","ko":"(길 등이) 쭉 뻗어 있다, ~로 이어지다"},{"id":55,"en":"counter = workstation = worktop","ko":"(허리 높이 정도의 평평한) 작업대"},{"id":56,"en":"crate = carton = container = box","ko":"상자"},{"id":57,"en":"be facing = be heading","ko":"~을 마주보다, 향하다"},{"id":58,"en":"mow = cut = trim","ko":"(잔디 등을) 깎다"},{"id":59,"en":"pier = wharf = dock = port = harbor","ko":"항구"},{"id":60,"en":"dock = tie = secure = fasten","ko":"(배를) 정박하다"}]},{"day":2,"label":"Day 2","part":"Part. 2 빈출 단어","note":"Part 2 핵심 · 질문·응답 표현","words":[{"id":1,"en":"have a difficulty (trouble) ~ing","ko":"~하는 데 어려움을 겪다"},{"id":2,"en":"Try","ko":"~해보세요, 가보세요 (where 빈출 정답)"},{"id":3,"en":"Not until = not before","ko":"~가 되어서야 비로소"},{"id":4,"en":"At the latest = no later than","ko":"늦어도 ~까지는"},{"id":5,"en":"figure out","ko":"~을 이해하다, 생각해 내다"},{"id":6,"en":"Be about to 동사원형","ko":"막 ~하려던 참이다"},{"id":7,"en":"Travel arrangement","ko":"출장 준비"},{"id":8,"en":"Travel expense","ko":"출장 비용"},{"id":9,"en":"Performance review","ko":"실적 평가"},{"id":10,"en":"Be concerned about = be worried about","ko":"~을 우려하다"},{"id":11,"en":"Would you like me to 동사원형","ko":"제가 ~해 드릴까요"},{"id":12,"en":"Would you~","ko":"~ 해 주시겠어요 (도움 요청)"},{"id":13,"en":"That makes sense","ko":"그 말이 맞네요 (상대의 말에 동의)"},{"id":14,"en":"Let me see if = let me check if","ko":"~인지 확인해 볼게요"},{"id":15,"en":"It depends on / upon","ko":"그건 ~에 따라 다르다"},{"id":16,"en":"receptionist","ko":"접수 담당자, 안내 데스크 직원"},{"id":17,"en":"Drop off","ko":"(차로) 내려주다"},{"id":18,"en":"Out of town = unavailable = away on business","ko":"출장 중인"},{"id":19,"en":"Keynote speaker","ko":"기조 연설자"},{"id":20,"en":"Arrange a meeting date","ko":"회의 날짜를 정하다"},{"id":21,"en":"Be responsible for = be in charge of","ko":"~을 책임지다, 담당하다"},{"id":22,"en":"proof","ko":"증거, 교정하다"},{"id":23,"en":"Vital","ko":"필수적인, 중요한"},{"id":24,"en":"Give a ride","ko":"태워주다"},{"id":25,"en":"Quit = resign = step down = leave = retire","ko":"그만두다, 사임하다"},{"id":26,"en":"Conference call","ko":"전화 회의"},{"id":27,"en":"Book = make a reservation","ko":"예약하다"},{"id":28,"en":"farewell","ko":"작별 (인사)"},{"id":29,"en":"negotiate","ko":"협상하다"},{"id":30,"en":"Overcharge = charge too much","ko":"과다 청구하다"},{"id":31,"en":"Throw a party","ko":"파티를 열다"},{"id":32,"en":"Demonstrate = show = show how to","ko":"시연하다"},{"id":33,"en":"Be held","ko":"개최되다"},{"id":34,"en":"Either is fine with me = I like both","ko":"둘 다 좋아요"},{"id":35,"en":"I don’t like either = neither","ko":"둘 다 싫어요"},{"id":36,"en":"Fare = fee","ko":"비용, 요금"},{"id":37,"en":"Not that I know of","ko":"제가 알기론 그렇지 않아요"},{"id":38,"en":"Return from vacation","ko":"휴가에서 돌아오다"},{"id":39,"en":"Be supposed to 동원","ko":"~하기로 되어 있다"},{"id":40,"en":"Have a chance to 동원","ko":"~할 기회를 가지다"},{"id":41,"en":"reschedule","ko":"일정을 변경하다"},{"id":42,"en":"Find out","ko":"~를 알게 되다"},{"id":43,"en":"Carry = stock","ko":"(가게에서 상품을) 취급하다"},{"id":44,"en":"Alleviate traffic congestion","ko":"교통 정체를 완화하다"},{"id":45,"en":"Keynote speaker","ko":"기조 연설자"},{"id":46,"en":"Work overtime","ko":"초과 근무하다"},{"id":47,"en":"Meet the deadline","ko":"마감 일에 맞추다"},{"id":48,"en":"Meet the customer demand","ko":"고객 요구를 충족시키다"},{"id":49,"en":"updated","ko":"최신의"},{"id":50,"en":"Verify = confirm","ko":"확인하다"},{"id":51,"en":"approve","ko":"승인하다"},{"id":52,"en":"This seat is taken = occupied","ko":"이 자리는 사람이 있어요"},{"id":53,"en":"Extension (number)","ko":"내선 번호"},{"id":54,"en":"Renew a lease","ko":"임대 계약을 갱신하다"},{"id":55,"en":"afford to VR","ko":"~할 여유가 되다"},{"id":56,"en":"expire","ko":"만료되다 < 1형식 >"},{"id":57,"en":"upcoming","ko":"다가오는"},{"id":58,"en":"agenda","ko":"안건, 의제"},{"id":59,"en":"branch","ko":"지사, 나뭇가지"},{"id":60,"en":"headquarters = head office","ko":"본사"}]},{"day":3,"label":"Day 3","part":"Part. 3 빈출 단어","note":"Part 3 핵심 · 대화 빈출 표현","words":[{"id":1,"en":"Extra = Additional / more","ko":"추가의"},{"id":2,"en":"Estimate = Quote / quotation","ko":"견적서"},{"id":3,"en":"Out of town = unavailable = away on business","ko":"출장 중인"},{"id":4,"en":"Follow up = check","ko":"후속 조치를 취하다"},{"id":5,"en":"Get in touch = be in touch with = contact = call = reach","ko":"연락하다"},{"id":6,"en":"Return one's call = give a call back","ko":"회신 전화를 하다"},{"id":7,"en":"Idea = suggestion","ko":"생각, 제안"},{"id":8,"en":"Fair = exhibition = expo = trade show","ko":"박람회"},{"id":9,"en":"Supervisor = manager = head","ko":"상사"},{"id":10,"en":"Blizzard = snowstorm = inclement weather","ko":"눈보라, 악천후"},{"id":11,"en":"Demonstrate = show = show how to","ko":"시연하다"},{"id":12,"en":"Give direction = how to get to","ko":"길을 알려주다"},{"id":13,"en":"Speak to = call = contact","ko":"~에게 말하다, 연락하다"},{"id":14,"en":"Handle = deal with = address = take care of","ko":"(문제 등을) 처리하다"},{"id":15,"en":"Just = recently = two weeks ago = last week","ko":"방금 막, 최근에, 2주 전에, 저번 주에"},{"id":16,"en":"Locate = find = look for","ko":"찾다"},{"id":17,"en":"Shuttle = (free) transportation","ko":"셔틀(버스)"},{"id":18,"en":"Annual = every year","ko":"매년의"},{"id":19,"en":"Later today = later in the afternoon","ko":"오늘 나중에, 오후 늦게"},{"id":20,"en":"Information = details","ko":"정보"},{"id":21,"en":"Special promotion = special offer = special deal","ko":"특가 할인"},{"id":22,"en":"Register for = sign up for = enroll in","ko":"등록하다"},{"id":23,"en":"Complimentary = at no cost = at no charge = free of charge","ko":"무료의"},{"id":24,"en":"Coffee, snacks = refreshments","ko":"다과"},{"id":25,"en":"Beverage = drink","ko":"음료"},{"id":26,"en":"Delay = postpone = defer = put off = push back","ko":"미루다"},{"id":27,"en":"Call off = cancel","ko":"취소하다"},{"id":28,"en":"Damaged = cracked = flawed = defective = scratched = torn = malfunctioning","ko":"손상된, 금이 간, 결점이 있는, 긁힌, 찢어진, 작동하지 않는"},{"id":29,"en":"Stain = mark = damage","ko":"얼룩"},{"id":30,"en":"Bonus = incentive = extra money","ko":"보너스"},{"id":31,"en":"Lodge = inn = hotel = accommodation","ko":"숙박 시설"},{"id":32,"en":"Discount = % off = reduced price","ko":"할인"},{"id":33,"en":"Reach = call = contact","ko":"연락하다"},{"id":34,"en":"Function = event = gala = festival = celebration = banquet = occasion","ko":"행사, 연회, 파티, 기념 행사"},{"id":35,"en":"Advertisement = commercial","ko":"광고"},{"id":36,"en":"Out of order = malfunctioning = not working properly = out of service","ko":"고장 난"},{"id":37,"en":"Out of stock = unavailable = not available","ko":"재고가 없는"},{"id":38,"en":"Relocate to = move = transfer","ko":"~로 이전하다"},{"id":39,"en":"10 years = a decade","ko":"10년"},{"id":40,"en":"Be on time = be punctual","ko":"시간을 엄수하다"},{"id":41,"en":"Souvenir = gift","ko":"기념품"},{"id":42,"en":"Opinion = input = feedback","ko":"조언, 의견"},{"id":43,"en":"Professional = expert = specialist","ko":"전문가"},{"id":44,"en":"Technician = specialist = expert","ko":"기술자"},{"id":45,"en":"Go up = increase","ko":"증가하다"},{"id":46,"en":"Trouble, issue = problem","ko":"문제"},{"id":47,"en":"Special = unique = unlike other","ko":"특별한, 다른 ~와 달리"},{"id":48,"en":"How about = suggest = recommend","ko":"~하는 게 어때?"},{"id":49,"en":"Remainder = rest","ko":"나머지"},{"id":50,"en":"Hand out = distribute = pass around = pass out","ko":"나눠주다"},{"id":51,"en":"Contribution = donation = financial support","ko":"기부"},{"id":52,"en":"Coupon = voucher = gift certificate","ko":"쿠폰"},{"id":53,"en":"Give an address = give a speech = deliver a speech","ko":"연설하다"},{"id":54,"en":"In advance = before","ko":"미리"},{"id":55,"en":"Receive = be given away","ko":"받다, 증정 받다"},{"id":56,"en":"Drop = decrease","ko":"떨어지다"},{"id":57,"en":"Follow-up = check","ko":"후속 조치"},{"id":58,"en":"Online = website","ko":"온라인"},{"id":59,"en":"See = view","ko":"보다"},{"id":60,"en":"Discuss = talk about","ko":"토론하다"}]},{"day":4,"label":"Day 4","part":"Part. 3~4 빈출 단어","note":"Part 3~4 · 대화·담화 표현","words":[{"id":1,"en":"Arrange = coordinate = organize","ko":"(행사 등을) 준비하다"},{"id":2,"en":"Expo = exhibition = fair = trade show = exhibit","ko":"박람회"},{"id":3,"en":"Acquire = purchase","ko":"인수하다, 구매하다"},{"id":4,"en":"Advice, tips = pointers","ko":"충고, 조언"},{"id":5,"en":"Agreement = contract","ko":"계약"},{"id":6,"en":"Change = update = revise = modify","ko":"바꾸다, 변경하다"},{"id":7,"en":"Blueprint = layout = floor plan = drawing","ko":"청사진"},{"id":8,"en":"Contribution = donation = financial support","ko":"기부"},{"id":9,"en":"Detour = alternative route","ko":"우회 도로"},{"id":10,"en":"Authorize = approve","ko":"승인하다"},{"id":11,"en":"Sample = try","ko":"시식하다, 시착해 보다"},{"id":12,"en":"Schedule = arrange = set","ko":"일정을 잡다"},{"id":13,"en":"Workshop = training session","ko":"워크숍, 교육 과정"},{"id":14,"en":"Warranty = guarantee","ko":"(제품의 품질) 보증(서)"},{"id":15,"en":"Business card = contact information","ko":"명함, 연락처"},{"id":16,"en":"Easy to use = user-friendly","ko":"사용하기 쉬운"},{"id":17,"en":"Hiring process = recruiting process","ko":"채용 과정"},{"id":18,"en":"Job candidate = applicant","ko":"지원자"},{"id":19,"en":"Job opening = vacancy = position","ko":"일자리, 공석"},{"id":20,"en":"Sales figures = sales numbers","ko":"판매 수치"},{"id":21,"en":"Show A around = give A a tour of","ko":"A에게 (장소 등을) 보여주며 안내해 주다, A에게 견학을 시켜주다"},{"id":22,"en":"Make it","ko":"(시간 맞춰) 참석하다"},{"id":23,"en":"Be close to = be adjacent to","ko":"~에 가깝다"},{"id":24,"en":"Be prohibited = be forbidden = be not allowed","ko":"~이 금지되다"},{"id":25,"en":"Flyer (flier), leaflet = promotional material","ko":"전단지, 판촉물, 홍보 자료"},{"id":26,"en":"Material = handout","ko":"자료, 유인물"},{"id":27,"en":"Expand = enlarge","ko":"확장하다, 확대하다"},{"id":28,"en":"Factory = plant = manufacturing facility","ko":"공장"},{"id":29,"en":"Launch = introduce = release","ko":"출시하다"},{"id":30,"en":"Train station = railway = track","ko":"기차역"},{"id":31,"en":"I'm calling to + 동사원형","ko":"~하기 위해 전화 드립니다 (담화의 목적)"},{"id":32,"en":"Deal with customers","ko":"고객을 응대하다"},{"id":33,"en":"Fill in for = replace","ko":"~을 대신하다"},{"id":34,"en":"In one's place","ko":"~를 대신해서"},{"id":35,"en":"Now, ~","ko":"자, 이제 (앞으로 할 일)"},{"id":36,"en":"You can reach me ~ = contact","ko":"~로 연락 주세요"},{"id":37,"en":"Sign copies = autograph","ko":"책 사인회를 가지다"},{"id":38,"en":"Bookkeeping = accounting","ko":"부기"},{"id":39,"en":"Remember to + 동사원형 = don't forget to","ko":"반드시 ~하다 (ask, remind, advise 정답 시그널)"},{"id":40,"en":"Stay tuned","ko":"(라디오 등에서) 채널을 고정하다"},{"id":41,"en":"Take a look at = check = examine","ko":"~을 살펴보다"},{"id":42,"en":"Be fully stocked with","ko":"~을 완벽하게 구비하고 있다"},{"id":43,"en":"Up next","ko":"다음 순서로는"},{"id":44,"en":"Be invited to + 동사원형","ko":"~하도록 권유 받다"},{"id":45,"en":"Be invited to + 명사(장소)","ko":"~로 초대받다"},{"id":46,"en":"Over the phone","ko":"전화로"},{"id":47,"en":"Make sure (that) = be sure to + 동사원형","ko":"반드시 ~해 두다"},{"id":48,"en":"At once = immediately = right away = promptly","ko":"즉시"},{"id":49,"en":"Contest = competition","ko":"대회"},{"id":50,"en":"Undergo renovation / inspection","ko":"보수 공사를 받다"},{"id":51,"en":"Refurbish = renovate = remodel = improve","ko":"유지 보수하다, 개선하다"},{"id":52,"en":"City official = city government = mayor = government official","ko":"시 공무원, 시 정부, 시장, 국가 공무원"},{"id":53,"en":"Expedited shipping = express shipping","ko":"빠른 배송"},{"id":54,"en":"Expedite = streamline = speed up","ko":"빠르게 하다, 간소화하다"},{"id":55,"en":"Look over = go over = review = proofread","ko":"검토하다, 교정을 보다"},{"id":56,"en":"Overdue = past-due","ko":"기한이 지난, 미불로 되어 있는"},{"id":57,"en":"Comment on = remark on","ko":"~에 대해 논평하다"},{"id":58,"en":"Initiative = plan","ko":"계획, 진취력"},{"id":59,"en":"Promote = advertise = publicize","ko":"홍보하다"},{"id":60,"en":"Room = space","ko":"공간"}]},{"day":5,"label":"Day 5","part":"Part. 4~5 빈출 단어","note":"Part 4~5 · 담화·전치사 표현","words":[{"id":1,"en":"Reliant on / upon = dependent on / upon","ko":"~에 의존적인"},{"id":2,"en":"Reliable = dependable","ko":"믿을 만한, 신뢰할 만한"},{"id":3,"en":"Informative","ko":"유익한"},{"id":4,"en":"Informed","ko":"잘 아는, 현명한"},{"id":5,"en":"Respective","ko":"각각의"},{"id":6,"en":"Respectful","ko":"공손한"},{"id":7,"en":"Repeat customer","ko":"재방문 고객 (repeated 불가능)"},{"id":8,"en":"Reply to = respond to = react to","ko":"응답하다, 대답하다"},{"id":9,"en":"Participate in = take part in = attend","ko":"참석하다"},{"id":10,"en":"Succeed in","ko":"~에서 성공하다"},{"id":11,"en":"Succeed to","ko":"~을 이어가다, 계승하다"},{"id":12,"en":"Successful","ko":"성공적인"},{"id":13,"en":"Successive","ko":"연속적인"},{"id":14,"en":"Comply with = conform to = adhere to = abide by = stick to","ko":"~을 준수하다, 따르다 (= observe 타동사)"},{"id":15,"en":"Object to = oppose","ko":"반대하다"},{"id":16,"en":"Interfere with","ko":"~을 방해하다"},{"id":17,"en":"Be dedicated to = be committed to = be devoted to + 명사","ko":"~에 전념하다, 헌신하다"},{"id":18,"en":"Take over = hand over","ko":"(일 따위를) 맡다, 인계받다, 대신하다"},{"id":19,"en":"Take up","ko":"차지하다"},{"id":20,"en":"Refer to","ko":"참조하다, 추천하다"},{"id":21,"en":"Collaborate with / on","ko":"~와 협력하다 / ~에 관해 협력하다"},{"id":22,"en":"Apply to","ko":"~에 적용하다 (apply A to B도 가능)"},{"id":23,"en":"Apply for","ko":"지원하다, 신청하다"},{"id":24,"en":"Account for","ko":"~을 설명하다, 차지하다"},{"id":25,"en":"Shortly / right + before / after","ko":"직전에, 직후에"},{"id":26,"en":"Fill out (in) = complete","ko":"작성하다"},{"id":27,"en":"Be subject to + 명사","ko":"~되기 쉽다"},{"id":28,"en":"Be entitled to + 동사원형","ko":"~에 대해 자격이 있다"},{"id":29,"en":"Be accessible to + 명사","ko":"~에서 가깝다"},{"id":30,"en":"Be familiar with","ko":"~를 잘 알다"},{"id":31,"en":"Be pleased with / to + 동사원형","ko":"~에 기뻐하다"},{"id":32,"en":"Be equipped with","ko":"~를 갖추고 있다"},{"id":33,"en":"Be compliant with","ko":"~을 준수하다"},{"id":34,"en":"Be faced with","ko":"~에 직면하다"},{"id":35,"en":"Be engaged in","ko":"~에 종사하다"},{"id":36,"en":"Be concerned about = be worried about","ko":"~에 대해 걱정하다"},{"id":37,"en":"Inquire about","ko":"~에 관하여 묻다"},{"id":38,"en":"Inquire into","ko":"~을 조사하다"},{"id":39,"en":"Proceed with","ko":"진행하다"},{"id":40,"en":"Proceed to","ko":"~로 나아가다"},{"id":41,"en":"Consent to","ko":"동의하다"},{"id":42,"en":"Contribute to","ko":"기여하다 (자·타 모두 성립)"},{"id":43,"en":"Belong to","ko":"~에 속하다"},{"id":44,"en":"Dispose of","ko":"~을 제거하다"},{"id":45,"en":"Specialize in","ko":"~을 전문으로 하다"},{"id":46,"en":"Have access to + 명사","ko":"~을 접속하다 (access: 불가산 명사)"},{"id":47,"en":"Look for = search for = seek","ko":"찾다"},{"id":48,"en":"Subscribe to","ko":"~을 구독하다"},{"id":49,"en":"Make adjustment to + 명사","ko":"수정하다"},{"id":50,"en":"Come in + 색상 / 사이즈","ko":"~의 색상 / 사이즈로 (상품이) 나오다"},{"id":51,"en":"Come with","ko":"~와 함께 (상품이) 나오다"},{"id":52,"en":"Result in","ko":"~(결과) 야기하다"},{"id":53,"en":"Result from","ko":"~(원인) 때문이다"},{"id":54,"en":"Graduate in / from","ko":"졸업하다"},{"id":55,"en":"Coincide with","ko":"~와 일치하다"},{"id":56,"en":"Refrain from","ko":"~을 삼가다"},{"id":57,"en":"Qualify for","ko":"~의 자격을 얻다"},{"id":58,"en":"Qualified","ko":"자격이 있는 (p.p 우세)"},{"id":59,"en":"Come up with = brainstorm","ko":"(아이디어 등을) 생각해 내다"},{"id":60,"en":"Fill (in) out a survey = complete a questionnaire","ko":"설문조사를 작성하다"}]},{"day":6,"label":"Day 6","part":"Part. 5~6 빈출 단어","note":"Part 5~6 · 어형·문장 표현","words":[{"id":1,"en":"Amount to","ko":"(수나 양이) ~에 이르다"},{"id":2,"en":"Excel in / at","ko":"~에 뛰어나다"},{"id":3,"en":"Concentrate on = focus on","ko":"~에 집중하다"},{"id":4,"en":"Happen = take place = occur","ko":"발생하다, 개최되다, 일어나다"},{"id":5,"en":"Take place of","ko":"~을 대신하다"},{"id":6,"en":"Receipt","ko":"영수증, 수령 (upon receipt of ~을 받자마자)"},{"id":7,"en":"Appear","ko":"나타나다 / ~인 것처럼 보이다"},{"id":8,"en":"Emerge","ko":"나타나다"},{"id":9,"en":"Grant","ko":"승인해주다, 보조금"},{"id":10,"en":"Issue","ko":"발급해주다, 문제, (잡지 등의) 호"},{"id":11,"en":"Find","ko":"생각하다"},{"id":12,"en":"Permit","ko":"허가하다, 허가증"},{"id":13,"en":"Permission","ko":"허가 (셀 수 없음)"},{"id":14,"en":"Provide A with B","ko":"A에게 B를 제공하다"},{"id":15,"en":"Present A with B","ko":"A에게 B를 제시하다"},{"id":16,"en":"Substitute A for B","ko":"A를 B로 대체하다"},{"id":17,"en":"Reimburse / compensate A for B","ko":"A를 B로 보상하다"},{"id":18,"en":"Inform + 사람 + of / that","ko":"알리다"},{"id":19,"en":"Remind + 사람 + of / that","ko":"상기시키다"},{"id":20,"en":"Convince + 사람 + of / that","ko":"설득시키다"},{"id":21,"en":"Extensive experience","ko":"폭넓은 경험"},{"id":22,"en":"Extended deadline","ko":"연장된 마감 기한"},{"id":23,"en":"Relative","ko":"상대적인, 친척"},{"id":24,"en":"Related","ko":"관련된"},{"id":25,"en":"Demanding","ko":"힘든 (-ing 형태 우세)"},{"id":26,"en":"Challenging","ko":"어려운 (-ing 형태 우세)"},{"id":27,"en":"Outstanding","ko":"뛰어난, 미지불된 (-ing 형태 우세)"},{"id":28,"en":"Distinguished = accomplished = renowned = noted = widely known = famous","ko":"뛰어난, 저명한 (p.p 형태 우세)"},{"id":29,"en":"Written","ko":"서면의 (written consent 서면 동의)"},{"id":30,"en":"Designated","ko":"지정된 (p.p 형태 우세)"},{"id":31,"en":"Advance notice","ko":"사전 공지"},{"id":32,"en":"Advanced course","ko":"상급 수업"},{"id":33,"en":"Address issues / concerns","ko":"문제점을 해결하다 / 근심을 해결하다"},{"id":34,"en":"Express / voice concerns","ko":"우려를 표하다"},{"id":35,"en":"Prestigious award","ko":"저명한 상"},{"id":36,"en":"Pending decision","ko":"보류 중인 결정"},{"id":37,"en":"Pending lawsuit","ko":"미결의 소송"},{"id":38,"en":"Enforce regulation","ko":"규정을 집행하다, 실시하다"},{"id":39,"en":"Participating store","ko":"참가 매장 (participated 불가능)"},{"id":40,"en":"Speak briefly / directly","ko":"간략히 / 직접 말하다"},{"id":41,"en":"Expand inventory = stock a wider variety of ~","ko":"재고를 늘리다, 더 다양한 ~를 취급하다"},{"id":42,"en":"Expand presence","ko":"인지도를 넓히다"},{"id":43,"en":"Use (exercise) caution","ko":"조심하다"},{"id":44,"en":"Report to work","ko":"출근하다"},{"id":45,"en":"Reserve the right to + 동사원형","ko":"~할 권한을 보유하다"},{"id":46,"en":"Shift","ko":"교대 근무"},{"id":47,"en":"Make a reservation = book","ko":"예약하다"},{"id":48,"en":"Display / take initiative","ko":"솔선수범하다, 진취력을 보이다"},{"id":49,"en":"Eagerly / long awaited","ko":"열렬히 / 오래 기다려 온"},{"id":50,"en":"Exceed projection / expectations","ko":"예상 / 기대치를 뛰어넘다"},{"id":51,"en":"Even before / after","ko":"~전부터도 / ~후에서야"},{"id":52,"en":"Feature","ko":"특징으로 하다, 포함하다, (잡지 등에) 실리다"},{"id":53,"en":"Capacity = title = post = position = role","ko":"직책, 지위"},{"id":54,"en":"Seating capacity","ko":"좌석 수용치"},{"id":55,"en":"The result suggests that ~","ko":"그 결과는 ~를 암시한다"},{"id":56,"en":"Put emphasis on","ko":"~에 주안점을 두다, 강조하다"},{"id":57,"en":"Unless otherwise p.p","ko":"달리 ~하지 않는다면"},{"id":58,"en":"Terms and conditions","ko":"(계약, 합의서 등의) 약관, 조건"},{"id":59,"en":"Promotional material","ko":"홍보 자료"},{"id":60,"en":"Supplementary material","ko":"보충 자료"}]},{"day":7,"label":"Day 7","part":"Part. 6~7 빈출 단어","note":"Part 6~7 · 문장·독해 표현","words":[{"id":1,"en":"Well-established","ko":"자리를 확실하게 잡은, 인정받는"},{"id":2,"en":"Effective / commencing + 시점","ko":"~부터 시작하여"},{"id":3,"en":"A wealth of = a (wide) selection of = a (wide) variety of = a (wide) range of","ko":"다양한, 풍부한"},{"id":4,"en":"It remains to be seen","ko":"그것은 두고 봐야 한다 (whether와 짝)"},{"id":5,"en":"Online presence","ko":"온라인 입지, 온라인상에서의 존재감"},{"id":6,"en":"Go into effect = come into effect","ko":"시행되다, 발효되다"},{"id":7,"en":"Put A into effect = bring A into effect","ko":"A를 실시하다"},{"id":8,"en":"Terms and conditions","ko":"(계약서의) 약관, 조항, 조건"},{"id":9,"en":"In a timely manner","ko":"시기 적절하게"},{"id":10,"en":"In regard to = with regard to","ko":"~에 관해 (전치사)"},{"id":11,"en":"Regarding = concerning = about = on","ko":"~에 관해 (전치사)"},{"id":12,"en":"(By) courtesy of","ko":"~덕분에"},{"id":13,"en":"In exchange for","ko":"~에 대한 답례로"},{"id":14,"en":"Attached = enclosed = included","ko":"첨부된 (p.p 우세)"},{"id":15,"en":"Attachment","ko":"첨부 파일"},{"id":16,"en":"At your earliest convenience","ko":"되도록 빨리"},{"id":17,"en":"Be accompanied by the receipt","ko":"영수증을 지참하다"},{"id":18,"en":"Please note that ~","ko":"~을 유념하다"},{"id":19,"en":"Perk = additional benefit","ko":"(급료 이외의) 특전"},{"id":20,"en":"Confidential = classified = sensitive","ko":"기밀의"},{"id":21,"en":"In attendance","ko":"참석한, 출석한"},{"id":22,"en":"Accountable for / to + 명사","ko":"책임이 있는"},{"id":23,"en":"(As) per your request = at the request of","ko":"~의 요청에 따라"},{"id":24,"en":"As discussed","ko":"논의된 바와 같이"},{"id":25,"en":"As stated","ko":"언급된 바와 같이"},{"id":26,"en":"It remains to be seen","ko":"그것은 지켜봐야 한다"},{"id":27,"en":"Rest assured that ~","ko":"~하니 안심하세요 (걱정하지 마세요)"},{"id":28,"en":"Should + 주어 + 동사","ko":"만약 ~하면 (if 도치 구문)"},{"id":29,"en":"In response to","ko":"~에 부응하여"},{"id":30,"en":"On behalf of","ko":"~을 대표하여, 대신하여"},{"id":31,"en":"If applicable","ko":"해당되는 경우"},{"id":32,"en":"If necessary","ko":"필요하다면"},{"id":33,"en":"In the interim = in the meantime = meanwhile","ko":"그 사이에, 그 동안에"},{"id":34,"en":"Deposit","ko":"보증금, 계약금"},{"id":35,"en":"Withdrawal","ko":"인출"},{"id":36,"en":"Those interested","ko":"관심 있는 사람(들)"},{"id":37,"en":"Upon completion","ko":"완성되면"},{"id":38,"en":"Upon request = on request","ko":"요청하면, 요청이 있으면"},{"id":39,"en":"Upon receipt = on receipt","ko":"수령 즉시, 수령하는 대로"},{"id":40,"en":"Around the clock","ko":"24시간 내내"},{"id":41,"en":"See to it that + 주어 + 동사","ko":"반드시 ~하도록"},{"id":42,"en":"Look forward to + 명사","ko":"~을 기대하다"},{"id":43,"en":"Follow up on","ko":"후속 조치를 하다, 이어 나가다"},{"id":44,"en":"As for","ko":"~의 입장에서는, ~에 관해서는"},{"id":45,"en":"Be due to + 동사원형 = be slated to + 동사원형","ko":"~할 예정이다"},{"id":46,"en":"Used to + 동사원형","ko":"(과거에) 하곤 했었다"},{"id":47,"en":"Be used to + 명사 = get used to + 명사","ko":"~에 익숙하다, 적응하다"},{"id":48,"en":"Be used to + 동사원형","ko":"~하기 위해 사용되다"},{"id":49,"en":"Last-minute","ko":"막판의"},{"id":50,"en":"Take A into consideration","ko":"A를 고려하다"},{"id":51,"en":"Considering (that) ~ = given (that) ~","ko":"~인 점을 고려하면"},{"id":52,"en":"On such short notice","ko":"갑작스러운 요청에도"},{"id":53,"en":"Keep informed","ko":"계속 확인하다"},{"id":54,"en":"Keep + 사람 + informed","ko":"~에게 계속 알려주다"},{"id":55,"en":"Come across","ko":"우연히 알게 되다"},{"id":56,"en":"Our records show that ~","ko":"기록상 ~한 것으로 되어 있다"},{"id":57,"en":"Within budget = reasonable = affordable = competitive","ko":"저렴한"},{"id":58,"en":"Complimentary = at no cost = at no charge = free of charge","ko":"무료로"},{"id":59,"en":"Complementary","ko":"보충의"},{"id":60,"en":"Up front","ko":"선불로 (upfront 솔직한)"}]},{"day":8,"label":"Day 8","part":"패러프레이징 빈출 표현","note":"Paraphrasing · 동의어 90","words":[{"id":1,"en":"Acquire = purchase","ko":"인수하다"},{"id":2,"en":"Advice, tips = pointers","ko":"충고, 조언"},{"id":3,"en":"Agreement = contract","ko":"계약"},{"id":4,"en":"Authorize = approve","ko":"승인하다"},{"id":5,"en":"Blueprint = layout = floor plan = drawing","ko":"청사진"},{"id":6,"en":"Brochure = pamphlet = booklet","ko":"안내 책자"},{"id":7,"en":"Challenging = difficult","ko":"어려운"},{"id":8,"en":"Change = update = revise = modify","ko":"바꾸다, 변경하다"},{"id":9,"en":"Constraint = limitation","ko":"제한, 제약"},{"id":10,"en":"Contest = competition","ko":"대회"},{"id":11,"en":"Contribution = donation = financial support","ko":"기부"},{"id":12,"en":"Detour = alternative route","ko":"우회 도로"},{"id":13,"en":"Dimension = measurement","ko":"치수, 측량"},{"id":14,"en":"Estimate = quotation = quote","ko":"견적(서)"},{"id":15,"en":"Event = gala = festival = celebration = banquet = function = party = occasion","ko":"행사"},{"id":16,"en":"Expand = enlarge","ko":"확장하다"},{"id":17,"en":"Examine = inspect = study","ko":"검토하다, 점검하다"},{"id":18,"en":"Factory = plant = manufacturing facility","ko":"공장"},{"id":19,"en":"Friend = neighbor = acquaintance","ko":"친구, 지인"},{"id":20,"en":"Initiative = plan","ko":"계획"},{"id":21,"en":"Inaccurate = wrong","ko":"부정확한"},{"id":22,"en":"Launch = introduce = release","ko":"출시하다"},{"id":23,"en":"Family = relative","ko":"친척"},{"id":24,"en":"Locate = look for = find","ko":"찾다"},{"id":25,"en":"Lecture = talk = speech","ko":"강연, 연설"},{"id":26,"en":"Professional = expert = specialist = technician","ko":"전문가"},{"id":27,"en":"Promote = advertise = publicize","ko":"홍보하다"},{"id":28,"en":"Reimburse = compensate","ko":"상환하다"},{"id":29,"en":"Renowned = famous = noted = widely known = distinguished = accomplished","ko":"유명한"},{"id":30,"en":"Room = space","ko":"공간"},{"id":31,"en":"Sample = try","ko":"시식하다, 시착해 보다"},{"id":32,"en":"Schedule = arrange = set","ko":"일정을 잡다"},{"id":33,"en":"Shuttle = transportation","ko":"셔틀(버스), 교통수단"},{"id":34,"en":"Blizzard / storm / heavy rain = inclement weather","ko":"눈보라 / 폭풍 / 폭우, 악천후"},{"id":35,"en":"Straightforward = not complicated = self-explanatory","ko":"간결한, 쉬운, 설명이 필요 없는"},{"id":36,"en":"Warranty = guarantee","ko":"(제품의 품질) 보증(서)"},{"id":37,"en":"Workshop = training session","ko":"워크숍, 교육 과정"},{"id":38,"en":"Easy to use = user-friendly","ko":"사용하기 쉬운"},{"id":39,"en":"Business card = contact information","ko":"명함, 연락처"},{"id":40,"en":"City official = city government = mayor","ko":"시 공무원, 시 정부, 시장"},{"id":41,"en":"Expedited shipping = express shipping","ko":"빠른 배송"},{"id":42,"en":"Hiring process = recruiting process","ko":"채용 과정"},{"id":43,"en":"Job candidate = applicant","ko":"지원자"},{"id":44,"en":"Job opening = vacancy = position","ko":"일자리, 공석"},{"id":45,"en":"Sales figures = sales numbers","ko":"판매 수치"},{"id":46,"en":"Train station = railway = track","ko":"기차역"},{"id":47,"en":"Call off = cancel","ko":"~을 취소하다"},{"id":48,"en":"Look into = investigate","ko":"~을 조사하다"},{"id":49,"en":"Come up with an idea = brainstorm","ko":"아이디어를 떠올리다"},{"id":50,"en":"Get rid of = discard = dispose of = remove","ko":"~을 없애다"},{"id":51,"en":"Proceed to = head to = go to","ko":"~로 향하다"},{"id":52,"en":"Push back = postpone = defer","ko":"~을 뒤로 미루다, 지연시키다"},{"id":53,"en":"Turn down = reject = decline = deny","ko":"~을 거절하다"},{"id":54,"en":"Work extra hours = work overtime","ko":"야근하다, 추가 근무하다"},{"id":55,"en":"Demonstrate = show A how to","ko":"시연하다, A에게 어떻게 ~하는지 보여주다"},{"id":56,"en":"Cannot find = misplace","ko":"~을 찾을 수 없다, 분실하다"},{"id":57,"en":"Draft = rough version = first version","ko":"초안"},{"id":58,"en":"Idea / suggestion / opinions on ~ = what do you think of","ko":"~에 대한 생각 / 제안 / 의견"},{"id":59,"en":"Be on time = be punctual","ko":"시간을 엄수하다"},{"id":60,"en":"Last long = durable","ko":"오래가다, 내구성이 좋은"},{"id":61,"en":"Two weeks ago / last week = recently","ko":"최근에"},{"id":62,"en":"Show A around = give A a tour of","ko":"A에게 (장소 등을) 보여주며 안내해 주다, A에게 견학을 시켜주다"},{"id":63,"en":"Make it = attend","ko":"(시간 맞춰) 참석하다"},{"id":64,"en":"Unique / special = unlike other ~","ko":"다른 ~과는 달리"},{"id":65,"en":"Be close to = be adjacent to","ko":"~에 가깝다"},{"id":66,"en":"Be in charge of = be responsible for","ko":"~을 담당하다"},{"id":67,"en":"Be out of town = be away on business = unavailable","ko":"출장 가다, 출장 중인"},{"id":68,"en":"Be prohibited = be forbidden = be not allowed","ko":"~이 금지되다, ~을 삼가다"},{"id":69,"en":"Flyer (flier), leaflet = promotional material","ko":"전단지, 판촉물, 홍보 자료"},{"id":70,"en":"Material = handout","ko":"자료"},{"id":71,"en":"Reporter = journalist","ko":"기자"},{"id":72,"en":"Fill out a survey = complete a questionnaire","ko":"설문조사를 작성하다"},{"id":73,"en":"Complimentary = at no charge = free of charge","ko":"무료의"},{"id":74,"en":"Ride-share program = car pool","ko":"승용차 함께 타기"},{"id":75,"en":"Hiring process = recruiting process","ko":"채용 과정"},{"id":76,"en":"Put together = assemble","ko":"~을 조립하다"},{"id":77,"en":"Come along with = accompany","ko":"~와 동행하다"},{"id":78,"en":"Hand out = pass out = pass around = distribute","ko":"~을 나누어 주다"},{"id":79,"en":"Deal with = handle = manage = address = take care of","ko":"~을 다루다, 처리하다"},{"id":80,"en":"Garment = attire = apparel = clothing","ko":"의류"},{"id":81,"en":"Visit = stop by = come by = drop by","ko":"방문하다, 잠깐 들르다"},{"id":82,"en":"Work together with = collaborate with","ko":"~와 협력하다"},{"id":83,"en":"Resign = step down from = leave = retire","ko":"사임하다"},{"id":84,"en":"Know well about = be familiar with = be an expert about","ko":"~을 잘 알다"},{"id":85,"en":"Run short on = not enough","ko":"~이 부족하다"},{"id":86,"en":"Out of order = malfunctioning = not working properly = out of service","ko":"고장 난"},{"id":87,"en":"Out of stock = unavailable = not available","ko":"재고가 없는"},{"id":88,"en":"Form = document = report = paperwork","ko":"문서, 양식"},{"id":89,"en":"Gadget = device = equipment = machine","ko":"기계, 장치"},{"id":90,"en":"Relocate to = move = transfer","ko":"~로 이전하다"}]}];
+const DAYS = [{"day":1,"label":"Day 1","part":"Part. 1 빈출 단어","note":"Part 1 핵심 · 사물·동작 묘사","words":[{"id":1,"en":"be propped against = lean against / on","ko":"~에 기대어 세워져 있다"},{"id":2,"en":"lean over / on / forward = bend over / down","ko":"(앞으로) 숙이다, 구부리다"},{"id":3,"en":"archway","ko":"아치형 입구"},{"id":4,"en":"pillar = column","ko":"(건물의) 기둥"},{"id":5,"en":"hold = grasp = grip = grab = clutch","ko":"잡고 있는 (상태)"},{"id":6,"en":"jot down = write down = put down","ko":"~을 쓰다, 적다"},{"id":7,"en":"podium","ko":"(연설자 등이 올라서는) 연단"},{"id":8,"en":"scattered = spread out = strewn","ko":"(여기 저기에) 흩어지다"},{"id":9,"en":"disembark = get off","ko":"(배, 비행기 등에서) 내리다 <동작>"},{"id":10,"en":"get on = get into = board","ko":"(배, 비행기 등에) 타다 <동작>"},{"id":11,"en":"squat (down) = crouch (down)","ko":"쪼그려 앉다"},{"id":12,"en":"kneel (down)","ko":"무릎을 꿇다"},{"id":13,"en":"laying bricks","ko":"벽돌을 깔고 있다"},{"id":14,"en":"ramp","ko":"경사로"},{"id":15,"en":"Pushing a wheelbarrow","ko":"손수레를 밀고 있다"},{"id":16,"en":"stool","ko":"(등받이 없는) 의자"},{"id":17,"en":"shovel","ko":"삽, 삽질하다"},{"id":18,"en":"paddle = row","ko":"노, 노를 젓다"},{"id":19,"en":"sail","ko":"(배 등이) 항해하다"},{"id":20,"en":"float","ko":"(액체 위에) 뜨다, 띄우다"},{"id":21,"en":"ferry = ship = vessel = boat","ko":"연락선, 배"},{"id":22,"en":"browse = look around","ko":"둘러보다"},{"id":23,"en":"study = examine = stare at = gaze at = inspect = admiring","ko":"~을 자세히 살펴보다"},{"id":24,"en":"artwork = painting","ko":"예술 작품, 그림"},{"id":25,"en":"windowsill = window ledge","ko":"창턱"},{"id":26,"en":"Aisle = corridor = hallway","ko":"복도"},{"id":27,"en":"Ascend = go up = climb up","ko":"(계단 등을) 오르다"},{"id":28,"en":"stair = stairway = staircase = step","ko":"계단"},{"id":29,"en":"bulletin board = display board","ko":"게시판"},{"id":30,"en":"In a row = in a line","ko":"한 줄로"},{"id":31,"en":"be mounted = be hung = be hanging","ko":"(벽 등에) 걸려 있다"},{"id":32,"en":"suspend","ko":"(천장 등에) 매달다"},{"id":33,"en":"give a presentation = deliver a presentation = make a speech = announce = address","ko":"발표하다"},{"id":34,"en":"statue = sculpture","ko":"조각상"},{"id":35,"en":"fountain","ko":"분수대"},{"id":36,"en":"cash register = checkout counter","ko":"금전 출납기, 포스기"},{"id":37,"en":"patron = customer = client = shopper","ko":"고객"},{"id":38,"en":"Cashier = clerk = attendant = employee","ko":"직원"},{"id":39,"en":"from a distance","ko":"멀리서, 먼 곳에"},{"id":40,"en":"pave","ko":"(길을) 포장하다"},{"id":41,"en":"Pavement = path = way = track = street","ko":"길, 보도"},{"id":42,"en":"Stroll = walk","ko":"걷다"},{"id":43,"en":"railing = handrail","ko":"난간"},{"id":44,"en":"wipe = polish = shine = scrub","ko":"닦다"},{"id":45,"en":"put away = put aside = set aside","ko":"(물건 등을) 치우다"},{"id":46,"en":"surround","ko":"둘러싸다"},{"id":47,"en":"load","ko":"(짐을) 싣다, (복사기 등에) 종이를 채우다"},{"id":48,"en":"piled (up) = stacked (up)","ko":"쌓여 있다"},{"id":49,"en":"shake hands","ko":"악수를 하다"},{"id":50,"en":"wave","ko":"(손, 팔 등을) 흔들다"},{"id":51,"en":"point at = point to","ko":"(손으로) 가리키다"},{"id":52,"en":"porch","ko":"현관"},{"id":53,"en":"unoccupied = empty = vacant = deserted","ko":"비어 있는"},{"id":54,"en":"lead to = run along = extend = span","ko":"(길 등이) 쭉 뻗어 있다, ~로 이어지다"},{"id":55,"en":"counter = workstation = worktop","ko":"(허리 높이 정도의 평평한) 작업대"},{"id":56,"en":"crate = carton = container = box","ko":"상자"},{"id":57,"en":"be facing = be heading","ko":"~을 마주보다, 향하다"},{"id":58,"en":"mow = cut = trim","ko":"(잔디 등을) 깎다"},{"id":59,"en":"pier = wharf = dock = port = harbor","ko":"항구"},{"id":60,"en":"dock = tie = secure = fasten","ko":"(배를) 정박하다"}]},{"day":2,"label":"Day 2","part":"Part. 2 빈출 단어","note":"Part 2 핵심 · 질문·응답 표현","words":[{"id":1,"en":"have a difficulty (trouble) ~ing","ko":"~하는 데 어려움을 겪다"},{"id":2,"en":"Try","ko":"~해보세요, 가보세요 (where 빈출 정답)"},{"id":3,"en":"Not until = not before","ko":"~가 되어서야 비로소"},{"id":4,"en":"At the latest = no later than","ko":"늦어도 ~까지는"},{"id":5,"en":"figure out","ko":"~을 이해하다, 생각해 내다"},{"id":6,"en":"Be about to 동사원형","ko":"막 ~하려던 참이다"},{"id":7,"en":"Travel arrangement","ko":"출장 준비"},{"id":8,"en":"Travel expense","ko":"출장 비용"},{"id":9,"en":"Performance review","ko":"실적 평가"},{"id":10,"en":"Be concerned about = be worried about","ko":"~을 우려하다"},{"id":11,"en":"Would you like me to 동사원형","ko":"제가 ~해 드릴까요"},{"id":12,"en":"Would you~","ko":"~ 해 주시겠어요 (도움 요청)"},{"id":13,"en":"That makes sense","ko":"그 말이 맞네요 (상대의 말에 동의)"},{"id":14,"en":"Let me see if = let me check if","ko":"~인지 확인해 볼게요"},{"id":15,"en":"It depends on / upon","ko":"그건 ~에 따라 다르다"},{"id":16,"en":"receptionist","ko":"접수 담당자, 안내 데스크 직원"},{"id":17,"en":"Drop off","ko":"(차로) 내려주다"},{"id":18,"en":"Out of town = unavailable = away on business","ko":"출장 중인"},{"id":19,"en":"Keynote speaker","ko":"기조 연설자"},{"id":20,"en":"Arrange a meeting date","ko":"회의 날짜를 정하다"},{"id":21,"en":"Be responsible for = be in charge of","ko":"~을 책임지다, 담당하다"},{"id":22,"en":"proof","ko":"증거, 교정하다"},{"id":23,"en":"Vital","ko":"필수적인, 중요한"},{"id":24,"en":"Give a ride","ko":"태워주다"},{"id":25,"en":"Quit = resign = step down = leave = retire","ko":"그만두다, 사임하다"},{"id":26,"en":"Conference call","ko":"전화 회의"},{"id":27,"en":"Book = make a reservation","ko":"예약하다"},{"id":28,"en":"farewell","ko":"작별 (인사)"},{"id":29,"en":"negotiate","ko":"협상하다"},{"id":30,"en":"Overcharge = charge too much","ko":"과다 청구하다"},{"id":31,"en":"Throw a party","ko":"파티를 열다"},{"id":32,"en":"Demonstrate = show = show how to","ko":"시연하다"},{"id":33,"en":"Be held","ko":"개최되다"},{"id":34,"en":"Either is fine with me = I like both","ko":"둘 다 좋아요"},{"id":35,"en":"I don’t like either = neither","ko":"둘 다 싫어요"},{"id":36,"en":"Fare = fee","ko":"비용, 요금"},{"id":37,"en":"Not that I know of","ko":"제가 알기론 그렇지 않아요"},{"id":38,"en":"Return from vacation","ko":"휴가에서 돌아오다"},{"id":39,"en":"Be supposed to 동원","ko":"~하기로 되어 있다"},{"id":40,"en":"Have a chance to 동원","ko":"~할 기회를 가지다"},{"id":41,"en":"reschedule","ko":"일정을 변경하다"},{"id":42,"en":"Find out","ko":"~를 알게 되다"},{"id":43,"en":"Carry = stock","ko":"(가게에서 상품을) 취급하다"},{"id":44,"en":"Alleviate traffic congestion","ko":"교통 정체를 완화하다"},{"id":45,"en":"Keynote speaker","ko":"기조 연설자"},{"id":46,"en":"Work overtime","ko":"초과 근무하다"},{"id":47,"en":"Meet the deadline","ko":"마감 일에 맞추다"},{"id":48,"en":"Meet the customer demand","ko":"고객 요구를 충족시키다"},{"id":49,"en":"updated","ko":"최신의"},{"id":50,"en":"Verify = confirm","ko":"확인하다"},{"id":51,"en":"approve","ko":"승인하다"},{"id":52,"en":"This seat is taken = occupied","ko":"이 자리는 사람이 있어요"},{"id":53,"en":"Extension (number)","ko":"내선 번호"},{"id":54,"en":"Renew a lease","ko":"임대 계약을 갱신하다"},{"id":55,"en":"afford to VR","ko":"~할 여유가 되다"},{"id":56,"en":"expire","ko":"만료되다 < 1형식 >"},{"id":57,"en":"upcoming","ko":"다가오는"},{"id":58,"en":"agenda","ko":"안건, 의제"},{"id":59,"en":"branch","ko":"지사, 나뭇가지"},{"id":60,"en":"headquarters = head office","ko":"본사"}]},{"day":3,"label":"Day 3","part":"Part. 3 빈출 단어","note":"Part 3 핵심 · 대화 빈출 표현","words":[{"id":1,"en":"Extra = Additional / more","ko":"추가의"},{"id":2,"en":"Estimate = Quote / quotation","ko":"견적서"},{"id":3,"en":"Out of town = unavailable = away on business","ko":"출장 중인"},{"id":4,"en":"Follow up = check","ko":"후속 조치를 취하다"},{"id":5,"en":"Get in touch = be in touch with = contact = call = reach","ko":"연락하다"},{"id":6,"en":"Return one's call = give a call back","ko":"회신 전화를 하다"},{"id":7,"en":"Idea = suggestion","ko":"생각, 제안"},{"id":8,"en":"Fair = exhibition = expo = trade show","ko":"박람회"},{"id":9,"en":"Supervisor = manager = head","ko":"상사"},{"id":10,"en":"Blizzard = snowstorm = inclement weather","ko":"눈보라, 악천후"},{"id":11,"en":"Demonstrate = show = show how to","ko":"시연하다"},{"id":12,"en":"Give direction = how to get to","ko":"길을 알려주다"},{"id":13,"en":"Speak to = call = contact","ko":"~에게 말하다, 연락하다"},{"id":14,"en":"Handle = deal with = address = take care of","ko":"(문제 등을) 처리하다"},{"id":15,"en":"Just = recently = two weeks ago = last week","ko":"방금 막, 최근에, 2주 전에, 저번 주에"},{"id":16,"en":"Locate = find = look for","ko":"찾다"},{"id":17,"en":"Shuttle = (free) transportation","ko":"셔틀(버스)"},{"id":18,"en":"Annual = every year","ko":"매년의"},{"id":19,"en":"Later today = later in the afternoon","ko":"오늘 나중에, 오후 늦게"},{"id":20,"en":"Information = details","ko":"정보"},{"id":21,"en":"Special promotion = special offer = special deal","ko":"특가 할인"},{"id":22,"en":"Register for = sign up for = enroll in","ko":"등록하다"},{"id":23,"en":"Complimentary = at no cost = at no charge = free of charge","ko":"무료의"},{"id":24,"en":"Coffee, snacks = refreshments","ko":"다과"},{"id":25,"en":"Beverage = drink","ko":"음료"},{"id":26,"en":"Delay = postpone = defer = put off = push back","ko":"미루다"},{"id":27,"en":"Call off = cancel","ko":"취소하다"},{"id":28,"en":"Damaged = cracked = flawed = defective = scratched = torn = malfunctioning","ko":"손상된, 금이 간, 결점이 있는, 긁힌, 찢어진, 작동하지 않는"},{"id":29,"en":"Stain = mark = damage","ko":"얼룩"},{"id":30,"en":"Bonus = incentive = extra money","ko":"보너스"},{"id":31,"en":"Lodge = inn = hotel = accommodation","ko":"숙박 시설"},{"id":32,"en":"Discount = % off = reduced price","ko":"할인"},{"id":33,"en":"Reach = call = contact","ko":"연락하다"},{"id":34,"en":"Function = event = gala = festival = celebration = banquet = occasion","ko":"행사, 연회, 파티, 기념 행사"},{"id":35,"en":"Advertisement = commercial","ko":"광고"},{"id":36,"en":"Out of order = malfunctioning = not working properly = out of service","ko":"고장 난"},{"id":37,"en":"Out of stock = unavailable = not available","ko":"재고가 없는"},{"id":38,"en":"Relocate to = move = transfer","ko":"~로 이전하다"},{"id":39,"en":"10 years = a decade","ko":"10년"},{"id":40,"en":"Be on time = be punctual","ko":"시간을 엄수하다"},{"id":41,"en":"Souvenir = gift","ko":"기념품"},{"id":42,"en":"Opinion = input = feedback","ko":"조언, 의견"},{"id":43,"en":"Professional = expert = specialist","ko":"전문가"},{"id":44,"en":"Technician = specialist = expert","ko":"기술자"},{"id":45,"en":"Go up = increase","ko":"증가하다"},{"id":46,"en":"Trouble, issue = problem","ko":"문제"},{"id":47,"en":"Special = unique = unlike other","ko":"특별한, 다른 ~와 달리"},{"id":48,"en":"How about = suggest = recommend","ko":"~하는 게 어때?"},{"id":49,"en":"Remainder = rest","ko":"나머지"},{"id":50,"en":"Hand out = distribute = pass around = pass out","ko":"나눠주다"},{"id":51,"en":"Contribution = donation = financial support","ko":"기부"},{"id":52,"en":"Coupon = voucher = gift certificate","ko":"쿠폰"},{"id":53,"en":"Give an address = give a speech = deliver a speech","ko":"연설하다"},{"id":54,"en":"In advance = before","ko":"미리"},{"id":55,"en":"Receive = be given away","ko":"받다, 증정 받다"},{"id":56,"en":"Drop = decrease","ko":"떨어지다"},{"id":57,"en":"Follow-up = check","ko":"후속 조치"},{"id":58,"en":"Online = website","ko":"온라인"},{"id":59,"en":"See = view","ko":"보다"},{"id":60,"en":"Discuss = talk about","ko":"토론하다"}]},{"day":4,"label":"Day 4","part":"Part. 3~4 빈출 단어","note":"Part 3~4 · 대화·담화 표현","words":[{"id":1,"en":"Arrange = coordinate = organize","ko":"(행사 등을) 준비하다"},{"id":2,"en":"Expo = exhibition = fair = trade show = exhibit","ko":"박람회"},{"id":3,"en":"Acquire = purchase","ko":"인수하다, 구매하다"},{"id":4,"en":"Advice, tips = pointers","ko":"충고, 조언"},{"id":5,"en":"Agreement = contract","ko":"계약"},{"id":6,"en":"Change = update = revise = modify","ko":"바꾸다, 변경하다"},{"id":7,"en":"Blueprint = layout = floor plan = drawing","ko":"청사진"},{"id":8,"en":"Contribution = donation = financial support","ko":"기부"},{"id":9,"en":"Detour = alternative route","ko":"우회 도로"},{"id":10,"en":"Authorize = approve","ko":"승인하다"},{"id":11,"en":"Sample = try","ko":"시식하다, 시착해 보다"},{"id":12,"en":"Schedule = arrange = set","ko":"일정을 잡다"},{"id":13,"en":"Workshop = training session","ko":"워크숍, 교육 과정"},{"id":14,"en":"Warranty = guarantee","ko":"(제품의 품질) 보증(서)"},{"id":15,"en":"Business card = contact information","ko":"명함, 연락처"},{"id":16,"en":"Easy to use = user-friendly","ko":"사용하기 쉬운"},{"id":17,"en":"Hiring process = recruiting process","ko":"채용 과정"},{"id":18,"en":"Job candidate = applicant","ko":"지원자"},{"id":19,"en":"Job opening = vacancy = position","ko":"일자리, 공석"},{"id":20,"en":"Sales figures = sales numbers","ko":"판매 수치"},{"id":21,"en":"Show A around = give A a tour of","ko":"A에게 (장소 등을) 보여주며 안내해 주다, A에게 견학을 시켜주다"},{"id":22,"en":"Make it","ko":"(시간 맞춰) 참석하다"},{"id":23,"en":"Be close to = be adjacent to","ko":"~에 가깝다"},{"id":24,"en":"Be prohibited = be forbidden = be not allowed","ko":"~이 금지되다"},{"id":25,"en":"Flyer (flier), leaflet = promotional material","ko":"전단지, 판촉물, 홍보 자료"},{"id":26,"en":"Material = handout","ko":"자료, 유인물"},{"id":27,"en":"Expand = enlarge","ko":"확장하다, 확대하다"},{"id":28,"en":"Factory = plant = manufacturing facility","ko":"공장"},{"id":29,"en":"Launch = introduce = release","ko":"출시하다"},{"id":30,"en":"Train station = railway = track","ko":"기차역"},{"id":31,"en":"I'm calling to + 동사원형","ko":"~하기 위해 전화 드립니다 (담화의 목적)"},{"id":32,"en":"Deal with customers","ko":"고객을 응대하다"},{"id":33,"en":"Fill in for = replace","ko":"~을 대신하다"},{"id":34,"en":"In one's place","ko":"~를 대신해서"},{"id":35,"en":"Now, ~","ko":"자, 이제 (앞으로 할 일)"},{"id":36,"en":"You can reach me ~ = contact","ko":"~로 연락 주세요"},{"id":37,"en":"Sign copies = autograph","ko":"책 사인회를 가지다"},{"id":38,"en":"Bookkeeping = accounting","ko":"부기"},{"id":39,"en":"Remember to + 동사원형 = don't forget to","ko":"반드시 ~하다 (ask, remind, advise 정답 시그널)"},{"id":40,"en":"Stay tuned","ko":"(라디오 등에서) 채널을 고정하다"},{"id":41,"en":"Take a look at = check = examine","ko":"~을 살펴보다"},{"id":42,"en":"Be fully stocked with","ko":"~을 완벽하게 구비하고 있다"},{"id":43,"en":"Up next","ko":"다음 순서로는"},{"id":44,"en":"Be invited to + 동사원형","ko":"~하도록 권유 받다"},{"id":45,"en":"Be invited to + 명사(장소)","ko":"~로 초대받다"},{"id":46,"en":"Over the phone","ko":"전화로"},{"id":47,"en":"Make sure (that) = be sure to + 동사원형","ko":"반드시 ~해 두다"},{"id":48,"en":"At once = immediately = right away = promptly","ko":"즉시"},{"id":49,"en":"Contest = competition","ko":"대회"},{"id":50,"en":"Undergo renovation / inspection","ko":"보수 공사를 받다"},{"id":51,"en":"Refurbish = renovate = remodel = improve","ko":"유지 보수하다, 개선하다"},{"id":52,"en":"City official = city government = mayor = government official","ko":"시 공무원, 시 정부, 시장, 국가 공무원"},{"id":53,"en":"Expedited shipping = express shipping","ko":"빠른 배송"},{"id":54,"en":"Expedite = streamline = speed up","ko":"빠르게 하다, 간소화하다"},{"id":55,"en":"Look over = go over = review = proofread","ko":"검토하다, 교정을 보다"},{"id":56,"en":"Overdue = past-due","ko":"기한이 지난, 미불로 되어 있는"},{"id":57,"en":"Comment on = remark on","ko":"~에 대해 논평하다"},{"id":58,"en":"Initiative = plan","ko":"계획, 진취력"},{"id":59,"en":"Promote = advertise = publicize","ko":"홍보하다"},{"id":60,"en":"Room = space","ko":"공간"}]},{"day":5,"label":"Day 5","part":"Part. 4~5 빈출 단어","note":"Part 4~5 · 담화·전치사 표현","words":[{"id":1,"en":"Reliant on / upon = dependent on / upon","ko":"~에 의존적인"},{"id":2,"en":"Reliable = dependable","ko":"믿을 만한, 신뢰할 만한"},{"id":3,"en":"Informative","ko":"유익한"},{"id":4,"en":"Informed","ko":"잘 아는, 현명한"},{"id":5,"en":"Respective","ko":"각각의"},{"id":6,"en":"Respectful","ko":"공손한"},{"id":7,"en":"Repeat customer","ko":"재방문 고객 (repeated 불가능)"},{"id":8,"en":"Reply to = respond to = react to","ko":"응답하다, 대답하다"},{"id":9,"en":"Participate in = take part in = attend","ko":"참석하다"},{"id":10,"en":"Succeed in","ko":"~에서 성공하다"},{"id":11,"en":"Succeed to","ko":"~을 이어가다, 계승하다"},{"id":12,"en":"Successful","ko":"성공적인"},{"id":13,"en":"Successive","ko":"연속적인"},{"id":14,"en":"Comply with = conform to = adhere to = abide by = stick to","ko":"~을 준수하다, 따르다 (= observe 타동사)"},{"id":15,"en":"Object to = oppose","ko":"반대하다"},{"id":16,"en":"Interfere with","ko":"~을 방해하다"},{"id":17,"en":"Be dedicated to = be committed to = be devoted to + 명사","ko":"~에 전념하다, 헌신하다"},{"id":18,"en":"Take over = hand over","ko":"(일 따위를) 맡다, 인계받다, 대신하다"},{"id":19,"en":"Take up","ko":"차지하다"},{"id":20,"en":"Refer to","ko":"참조하다, 추천하다"},{"id":21,"en":"Collaborate with / on","ko":"~와 협력하다 / ~에 관해 협력하다"},{"id":22,"en":"Apply to","ko":"~에 적용하다 (apply A to B도 가능)"},{"id":23,"en":"Apply for","ko":"지원하다, 신청하다"},{"id":24,"en":"Account for","ko":"~을 설명하다, 차지하다"},{"id":25,"en":"Shortly / right + before / after","ko":"직전에, 직후에"},{"id":26,"en":"Fill out (in) = complete","ko":"작성하다"},{"id":27,"en":"Be subject to + 명사","ko":"~되기 쉽다"},{"id":28,"en":"Be entitled to + 동사원형","ko":"~에 대해 자격이 있다"},{"id":29,"en":"Be accessible to + 명사","ko":"~에서 가깝다"},{"id":30,"en":"Be familiar with","ko":"~를 잘 알다"},{"id":31,"en":"Be pleased with / to + 동사원형","ko":"~에 기뻐하다"},{"id":32,"en":"Be equipped with","ko":"~를 갖추고 있다"},{"id":33,"en":"Be compliant with","ko":"~을 준수하다"},{"id":34,"en":"Be faced with","ko":"~에 직면하다"},{"id":35,"en":"Be engaged in","ko":"~에 종사하다"},{"id":36,"en":"Be concerned about = be worried about","ko":"~에 대해 걱정하다"},{"id":37,"en":"Inquire about","ko":"~에 관하여 묻다"},{"id":38,"en":"Inquire into","ko":"~을 조사하다"},{"id":39,"en":"Proceed with","ko":"진행하다"},{"id":40,"en":"Proceed to","ko":"~로 나아가다"},{"id":41,"en":"Consent to","ko":"동의하다"},{"id":42,"en":"Contribute to","ko":"기여하다 (자·타 모두 성립)"},{"id":43,"en":"Belong to","ko":"~에 속하다"},{"id":44,"en":"Dispose of","ko":"~을 제거하다"},{"id":45,"en":"Specialize in","ko":"~을 전문으로 하다"},{"id":46,"en":"Have access to + 명사","ko":"~을 접속하다 (access: 불가산 명사)"},{"id":47,"en":"Look for = search for = seek","ko":"찾다"},{"id":48,"en":"Subscribe to","ko":"~을 구독하다"},{"id":49,"en":"Make adjustment to + 명사","ko":"수정하다"},{"id":50,"en":"Come in + 색상 / 사이즈","ko":"~의 색상 / 사이즈로 (상품이) 나오다"},{"id":51,"en":"Come with","ko":"~와 함께 (상품이) 나오다"},{"id":52,"en":"Result in","ko":"~(결과) 야기하다"},{"id":53,"en":"Result from","ko":"~(원인) 때문이다"},{"id":54,"en":"Graduate in / from","ko":"졸업하다"},{"id":55,"en":"Coincide with","ko":"~와 일치하다"},{"id":56,"en":"Refrain from","ko":"~을 삼가다"},{"id":57,"en":"Qualify for","ko":"~의 자격을 얻다"},{"id":58,"en":"Qualified","ko":"자격이 있는 (p.p 우세)"},{"id":59,"en":"Come up with = brainstorm","ko":"(아이디어 등을) 생각해 내다"},{"id":60,"en":"Fill (in) out a survey = complete a questionnaire","ko":"설문조사를 작성하다"}],"collocations":[{"k":"1-on","w":1,"word":"Reliant","after":"","ans":"on","g":"on","ko":"~에 의존적인","note":"형용사 reliant는 항상 on / upon과 짝. 동의어 dependent도 on / upon. reliable(믿을 만한)과 뜻이 다름!","syn":["dependent on / upon"],"show":"on / upon"},{"k":"21-on","w":21,"word":"Collaborate","after":"a project","ans":"on","g":"on","ko":"~에 관해 협력하다","note":"사람과는 with, 주제·프로젝트에 관해서는 on: collaborate with A on B.","pair":"collaborate","pairNote":"Collaborate with + 사람(~와 협력) vs Collaborate on + 주제(~에 관해 협력)."},{"k":"9-in","w":9,"word":"Participate","after":"the meeting","ans":"in","g":"in","ko":"참석하다","note":"participate in = take part in (in 유지). attend는 타동사라 attend a meeting (전치사 X).","syn":["take part in","attend"]},{"k":"10-in","w":10,"word":"Succeed","after":"the test","ans":"in","g":"in","ko":"~에서 성공하다","note":"be successful in ~ing 형태로도 출제. 뒤에 '성공한 일'이 오면 in.","pair":"succeed","pairNote":"Succeed in(성공하다) vs Succeed to(계승하다). 뒤에 오는 대상이 성공한 일이면 in, 자리·직책이면 to."},{"k":"35-in","w":35,"word":"Be engaged","after":"the project","ans":"in","g":"in","ko":"~에 종사하다","note":"be engaged in ~ (~에 종사·관여). be engaged to ~ (~와 약혼)와 구분."},{"k":"45-in","w":45,"word":"Specialize","after":"tax law","ans":"in","g":"in","ko":"~을 전문으로 하다","note":"specialize in ~ (~을 전문). specialist in ~ / expertise in ~과 함께 기억."},{"k":"50-in","w":50,"word":"Come","after":"three colors","ans":"in","g":"in","ko":"~의 색상·사이즈로 (상품이) 나오다","note":"상품이 '~ 색·사이즈로 나오다' → come in + 색상 / 사이즈.","pair":"come","pairNote":"Come in(색상·사이즈로 나오다) vs Come with(~와 함께 나오다) vs Come up with(생각해 내다)."},{"k":"52-in","w":52,"word":"Result","after":"the accident","ans":"in","g":"in","ko":"~(결과) 야기하다","note":"in 뒤에는 결과, from 뒤에는 원인! A results in B = A가 B를 낳다.","pair":"result","pairNote":"Result in(결과를 낳다) vs Result from(원인이 되다). in 뒤 = 결과, from 뒤 = 원인."},{"k":"54-in","w":54,"word":"Graduate","after":"engineering","ans":"in","g":"in","ko":"~을 전공으로 졸업하다","note":"graduate in + 전공 / graduate from + 학교. 순서: graduate from college in English.","pair":"graduate","pairNote":"Graduate from + 학교(졸업) vs Graduate in + 전공(전공으로 졸업)."},{"k":"8-to","w":8,"word":"Reply","after":"the email","ans":"to","g":"to","ko":"응답하다, 대답하다","note":"동의어 모두 to와 짝: respond to / react to. reply는 자동사라 reply to ~ (reply the email X).","syn":["respond to","react to"]},{"k":"11-to","w":11,"word":"Succeed","after":"the throne","ans":"to","g":"to","ko":"~을 이어가다, 계승하다","note":"자리·직책·재산을 '잇다' → succeed to ~ (succeed to the throne).","pair":"succeed","pairNote":"Succeed in(성공하다) vs Succeed to(계승하다). '성공'이면 in, '자리·직책 이어받기'면 to."},{"k":"15-to","w":15,"word":"Object","after":"the proposal","ans":"to","g":"to","ko":"반대하다","note":"object to ~ (to는 전치사 → object to holding). oppose는 타동사라 oppose the plan (전치사 X).","syn":["oppose"]},{"k":"17-to","w":17,"word":"Be dedicated","after":"+ 명사","ans":"to","g":"to","ko":"~에 전념하다, 헌신하다","note":"to는 전치사! 뒤에 명사 / 동명사(~ing). be dedicated to helping (~ing).","syn":["be committed to","be devoted to"]},{"k":"20-to","w":20,"word":"Refer","after":"the manual","ans":"to","g":"to","ko":"참조하다, 추천하다","note":"refer to ~ (~을 참조·언급·추천). refer to A as B (A를 B로 부르다)."},{"k":"22-to","w":22,"word":"Apply","after":"all employees","ans":"to","g":"to","ko":"~에 적용하다","note":"규칙이 '사람·대상에 적용' → apply to. apply A to B (A를 B에 적용하다)도 to.","pair":"apply","pairNote":"Apply to(적용하다·~에 해당하다) vs Apply for(지원하다·신청하다). '적용'이면 to, '지원'이면 for."},{"k":"27-to","w":27,"word":"Be subject","after":"+ 명사","ans":"to","g":"to","ko":"~되기 쉽다","note":"be subject to + 명사 (~되기 쉽다·~을 받기 쉽다). to는 전치사."},{"k":"28-to","w":28,"word":"Be entitled","after":"+ 동사원형","ans":"to","g":"to","ko":"~에 대해 자격이 있다","note":"be entitled to + 명사(~을 받을 자격) / + 동사원형(~할 자격)."},{"k":"29-to","w":29,"word":"Be accessible","after":"+ 명사","ans":"to","g":"to","ko":"~에서 가깝다","note":"be accessible to ~ (~에서 접근 가능·가깝다). have access to ~와 함께."},{"k":"31-to","w":31,"word":"Be pleased","after":"hear the news","ans":"to","g":"to","ko":"~하게 되어 기쁘다","note":"be pleased to + 동사원형 (be pleased to help).","pair":"pleased","pairNote":"Be pleased with + 명사(~에 만족·기뻐하다) vs Be pleased to + 동사원형(~하게 되어 기쁘다)."},{"k":"40-to","w":40,"word":"Proceed","after":"the next step","ans":"to","g":"to","ko":"~로 나아가다","note":"proceed to + 장소·단계 (~로 나아가다). Day 8 'Proceed to = head to = go to'.","pair":"proceed","pairNote":"Proceed with(일·계획을 진행하다) vs Proceed to(다음 장소·단계로 나아가다)."},{"k":"41-to","w":41,"word":"Consent","after":"the change","ans":"to","g":"to","ko":"동의하다","note":"consent to ~ (to는 전치사 → consent to doing). written consent(서면 동의, Day 6)도 to."},{"k":"42-to","w":42,"word":"Contribute","after":"the success","ans":"to","g":"to","ko":"기여하다","note":"자·타 모두 성립: contribute to ~ / contribute A to B. contribution(명사)도 to."},{"k":"43-to","w":43,"word":"Belong","after":"the team","ans":"to","g":"to","ko":"~에 속하다","note":"belong to ~ (~에 속·소유되다). 진행형(be belonging)은 쓰지 않음."},{"k":"46-to","w":46,"word":"Have access","after":"+ 명사","ans":"to","g":"to","ko":"~을 접속하다","note":"access는 불가산 명사 → have access to ~ (~에 접근·접속)."},{"k":"48-to","w":48,"word":"Subscribe","after":"the newsletter","ans":"to","g":"to","ko":"~을 구독하다","note":"subscribe to ~ (~을 구독·동의). subscription(명사)도 to."},{"k":"49-to","w":49,"word":"Make adjustment","after":"+ 명사","ans":"to","g":"to","ko":"수정하다","note":"make an adjustment to ~ (~을 수정). adjust to ~ (~에 적응·조정)도 to."},{"k":"14-with","w":14,"word":"Comply","after":"the rules","ans":"with","g":"with","ko":"~을 준수하다, 따르다","note":"동의어마다 짝이 다름! comply with / conform to / adhere to / abide by / stick to. observe는 타동사 (observe the rules).","syn":["conform to","adhere to","abide by","stick to"]},{"k":"16-with","w":16,"word":"Interfere","after":"the signal","ans":"with","g":"with","ko":"~을 방해하다","note":"interfere with ~ (~을 방해). interfere in ~ (~에 간섭·개입)와 구분."},{"k":"21-with","w":21,"word":"Collaborate","after":"a partner","ans":"with","g":"with","ko":"~와 협력하다","note":"협력하는 상대(사람·회사) → with. 주제·프로젝트 → on (collaborate with A on B).","pair":"collaborate","pairNote":"Collaborate with + 사람(~와 협력) vs Collaborate on + 주제(~에 관해 협력)."},{"k":"30-with","w":30,"word":"Be familiar","after":"the software","ans":"with","g":"with","ko":"~를 잘 알다","note":"사람이 '~을 잘 알다' → be familiar with ~. be familiar to ~ (~에게 익숙하다)와 구분."},{"k":"31-with","w":31,"word":"Be pleased","after":"the results","ans":"with","g":"with","ko":"~에 기뻐하다","note":"be pleased with + 명사 (~에 만족·기뻐하다).","pair":"pleased","pairNote":"Be pleased with + 명사(~에 만족·기뻐하다) vs Be pleased to + 동사원형(~하게 되어 기쁘다)."},{"k":"32-with","w":32,"word":"Be equipped","after":"a kitchen","ans":"with","g":"with","ko":"~를 갖추고 있다","note":"be equipped with ~ (~를 갖추다). be equipped to + 동사원형 (~할 준비가 되다)과 구분."},{"k":"33-with","w":33,"word":"Be compliant","after":"the law","ans":"with","g":"with","ko":"~을 준수하다","note":"동사 comply with ↔ 형용사 be compliant with. 둘 다 with.","syn":["comply with"]},{"k":"34-with","w":34,"word":"Be faced","after":"a challenge","ans":"with","g":"with","ko":"~에 직면하다","note":"be faced with ~ (~에 직면). face ~ (전치사 없이 face a problem)도 가능."},{"k":"39-with","w":39,"word":"Proceed","after":"the plan","ans":"with","g":"with","ko":"진행하다","note":"proceed with + 일·계획 (계속 진행하다).","pair":"proceed","pairNote":"Proceed with(일·계획을 진행하다) vs Proceed to(다음 장소·단계로 나아가다)."},{"k":"51-with","w":51,"word":"Come","after":"a charger","ans":"with","g":"with","ko":"~와 함께 (상품이) 나오다","note":"상품에 '~가 함께 딸려 있다' → come with ~.","pair":"come","pairNote":"Come in(색상·사이즈로 나오다) vs Come with(~와 함께 나오다) vs Come up with(생각해 내다)."},{"k":"55-with","w":55,"word":"Coincide","after":"the holiday","ans":"with","g":"with","ko":"~와 일치하다","note":"coincide with ~ (~와 동시에 일어나다·일치하다)."},{"k":"23-for","w":23,"word":"Apply","after":"the position","ans":"for","g":"for","ko":"지원하다, 신청하다","note":"직업·자리·과정에 '지원' → apply for ~.","pair":"apply","pairNote":"Apply to(적용하다·~에 해당하다) vs Apply for(지원하다·신청하다). '지원'이면 for, '적용'이면 to."},{"k":"24-for","w":24,"word":"Account","after":"the cost","ans":"for","g":"for","ko":"~을 설명하다, 차지하다","note":"account for = ~을 설명하다 / (비율을) 차지하다. on account of(~때문에)와 구분."},{"k":"47-for","w":47,"word":"Look","after":"a document","ans":"for","g":"for","ko":"찾다","note":"look for = search for (for 유지). seek는 타동사라 seek a job (전치사 X).","syn":["search for","seek"]},{"k":"57-for","w":57,"word":"Qualify","after":"the benefit","ans":"for","g":"for","ko":"~의 자격을 얻다","note":"qualify for + 자격·혜택 (~의 자격을 얻다). be qualified for ~ (~에 자격이 있다)."},{"k":"53-from","w":53,"word":"Result","after":"heavy rain","ans":"from","g":"from","ko":"~(원인) 때문이다","note":"from 뒤에는 원인! A results from B = A는 B 때문이다.","pair":"result","pairNote":"Result in(결과를 낳다) vs Result from(원인이 되다). in 뒤 = 결과, from 뒤 = 원인."},{"k":"54-from","w":54,"word":"Graduate","after":"college","ans":"from","g":"from","ko":"~을 졸업하다(학교)","note":"graduate from + 학교 / graduate in + 전공.","pair":"graduate","pairNote":"Graduate from + 학교(졸업) vs Graduate in + 전공(전공으로 졸업)."},{"k":"56-from","w":56,"word":"Refrain","after":"smoking","ans":"from","g":"from","ko":"~을 삼가다","note":"refrain from ~ (~을 삼가다). from은 전치사라 뒤에 동명사(~ing)."},{"k":"36-about","w":36,"word":"Be concerned","after":"the delay","ans":"about","g":"about","ko":"~에 대해 걱정하다","note":"be concerned about ~ (~에 걱정·우려). be concerned with ~ (~와 관련되다)와 구분. Day 2 반복 출제.","syn":["be worried about"]},{"k":"37-about","w":37,"word":"Inquire","after":"the schedule","ans":"about","g":"about","ko":"~에 관하여 묻다","note":"'묻다·문의하다' → inquire about ~.","pair":"inquire","pairNote":"Inquire about(질문·문의) vs Inquire into(조사). '묻다'면 about, '조사'면 into."},{"k":"38-about","w":38,"word":"Inquire","after":"the incident","ans":"into","g":"about","ko":"~을 조사하다","note":"'조사하다' → inquire into ~ (~을 조사하다).","pair":"inquire","pairNote":"Inquire about(질문·문의) vs Inquire into(조사). '조사'면 into, '묻다'면 about."},{"k":"18-out","w":18,"word":"Take","after":"the task","ans":"over","g":"out","ko":"(일 따위를) 맡다, 인계받다, 대신하다","note":"take over = hand over (~을 인계받다·맡다).","syn":["hand over"],"pair":"take","pairNote":"Take over(인계받다·맡다) vs Take up(차지하다·새로 시작하다)."},{"k":"19-out","w":19,"word":"Take","after":"space","ans":"up","g":"out","ko":"차지하다","note":"take up ~ (~을 차지하다·새로 시작하다).","pair":"take","pairNote":"Take over(인계받다) vs Take up(차지하다·시작하다). '공간을 차지'면 up."},{"k":"26-out","w":26,"word":"Fill","after":"the form","ans":"out","g":"out","ko":"작성하다","note":"fill out / fill in 둘 다 가능 (fill in은 영국식). fill in for ~ (~을 대신하다, Day 4)와 구분.","syn":["fill in","complete"],"show":"out (in)"},{"k":"44-out","w":44,"word":"Dispose","after":"waste","ans":"of","g":"out","ko":"~을 제거하다","note":"dispose of ~ (~을 처리·제거). Day 8 'get rid of = discard = dispose of'."},{"k":"59-out","w":59,"word":"Come up","after":"an idea","ans":"with","g":"out","ko":"(아이디어 등을) 생각해 내다","note":"come up with + 아이디어 (~을 생각해 내다). come with(~와 함께 나오다)와 구분.","syn":["brainstorm"],"pair":"come","pairNote":"Come in(색상·사이즈로 나오다) vs Come with(~와 함께 나오다) vs Come up with(생각해 내다)."},{"k":"60-out","w":60,"word":"Fill","after":"a survey","ans":"out","g":"out","ko":"설문조사를 작성하다","note":"fill out / fill in a survey = complete a questionnaire. #26과 같은 표현.","syn":["fill in","complete"],"show":"out (in)"},{"k":"25-before","w":25,"word":"Shortly","after":"the meeting","ans":"before","g":"etc","ko":"~ 직전에","note":"shortly before / right before = ~ 직전에. shortly는 부사, right는 강조 부사."},{"k":"25-after","w":25,"word":"Right","after":"the meeting","ans":"after","g":"etc","ko":"~ 직후에","note":"shortly after / right after = ~ 직후에. before와 after를 바꿔 외우지 않기!"}],"colFormNotes":[{"w":2,"word":"Reliable","ko":"믿을 만한, 신뢰할 만한","tip":"reliable source / reliable customer. reliant(의존적인)와 혼동 주의."},{"w":3,"word":"Informative","ko":"유익한","tip":"informative session (정보·강연이 유익한). information(명사)과 구분."},{"w":4,"word":"Informed","ko":"잘 아는, 현명한","tip":"be informed of ~ (~을 통보받다) / keep someone informed (계속 알리다, Day 7)."},{"w":5,"word":"Respective","ko":"각각의","tip":"their respective roles. respectful(공손한)과 철자·뜻 혼동 주의."},{"w":6,"word":"Respectful","ko":"공손한","tip":"be respectful to/of 사람 (~에게 공손하다)."},{"w":7,"word":"Repeat customer","ko":"재방문 고객","tip":"repeat + customer 결합. repeated(반복된)는 쓰지 않음."},{"w":12,"word":"Successful","ko":"성공적인","tip":"be successful in ~ing (~하는 데 성공하다). succeed(동사)와 어형 구분."},{"w":13,"word":"Successive","ko":"연속적인","tip":"successive years (연속된 해). successful(성공적인)과 철자 혼동 주의."},{"w":58,"word":"Qualified","ko":"자격이 있는","tip":"be qualified for ~ (~에 자격이 있다). qualify for(~의 자격을 얻다)와 함께 기억."}]},{"day":6,"label":"Day 6","part":"Part. 5~6 빈출 단어","note":"Part 5~6 · 어형·문장 표현","words":[{"id":1,"en":"Amount to","ko":"(수나 양이) ~에 이르다"},{"id":2,"en":"Excel in / at","ko":"~에 뛰어나다"},{"id":3,"en":"Concentrate on = focus on","ko":"~에 집중하다"},{"id":4,"en":"Happen = take place = occur","ko":"발생하다, 개최되다, 일어나다"},{"id":5,"en":"Take place of","ko":"~을 대신하다"},{"id":6,"en":"Receipt","ko":"영수증, 수령 (upon receipt of ~을 받자마자)"},{"id":7,"en":"Appear","ko":"나타나다 / ~인 것처럼 보이다"},{"id":8,"en":"Emerge","ko":"나타나다"},{"id":9,"en":"Grant","ko":"승인해주다, 보조금"},{"id":10,"en":"Issue","ko":"발급해주다, 문제, (잡지 등의) 호"},{"id":11,"en":"Find","ko":"생각하다"},{"id":12,"en":"Permit","ko":"허가하다, 허가증"},{"id":13,"en":"Permission","ko":"허가 (셀 수 없음)"},{"id":14,"en":"Provide A with B","ko":"A에게 B를 제공하다"},{"id":15,"en":"Present A with B","ko":"A에게 B를 제시하다"},{"id":16,"en":"Substitute A for B","ko":"A를 B로 대체하다"},{"id":17,"en":"Reimburse / compensate A for B","ko":"A를 B로 보상하다"},{"id":18,"en":"Inform + 사람 + of / that","ko":"알리다"},{"id":19,"en":"Remind + 사람 + of / that","ko":"상기시키다"},{"id":20,"en":"Convince + 사람 + of / that","ko":"설득시키다"},{"id":21,"en":"Extensive experience","ko":"폭넓은 경험"},{"id":22,"en":"Extended deadline","ko":"연장된 마감 기한"},{"id":23,"en":"Relative","ko":"상대적인, 친척"},{"id":24,"en":"Related","ko":"관련된"},{"id":25,"en":"Demanding","ko":"힘든 (-ing 형태 우세)"},{"id":26,"en":"Challenging","ko":"어려운 (-ing 형태 우세)"},{"id":27,"en":"Outstanding","ko":"뛰어난, 미지불된 (-ing 형태 우세)"},{"id":28,"en":"Distinguished = accomplished = renowned = noted = widely known = famous","ko":"뛰어난, 저명한 (p.p 형태 우세)"},{"id":29,"en":"Written","ko":"서면의 (written consent 서면 동의)"},{"id":30,"en":"Designated","ko":"지정된 (p.p 형태 우세)"},{"id":31,"en":"Advance notice","ko":"사전 공지"},{"id":32,"en":"Advanced course","ko":"상급 수업"},{"id":33,"en":"Address issues / concerns","ko":"문제점을 해결하다 / 근심을 해결하다"},{"id":34,"en":"Express / voice concerns","ko":"우려를 표하다"},{"id":35,"en":"Prestigious award","ko":"저명한 상"},{"id":36,"en":"Pending decision","ko":"보류 중인 결정"},{"id":37,"en":"Pending lawsuit","ko":"미결의 소송"},{"id":38,"en":"Enforce regulation","ko":"규정을 집행하다, 실시하다"},{"id":39,"en":"Participating store","ko":"참가 매장 (participated 불가능)"},{"id":40,"en":"Speak briefly / directly","ko":"간략히 / 직접 말하다"},{"id":41,"en":"Expand inventory = stock a wider variety of ~","ko":"재고를 늘리다, 더 다양한 ~를 취급하다"},{"id":42,"en":"Expand presence","ko":"인지도를 넓히다"},{"id":43,"en":"Use (exercise) caution","ko":"조심하다"},{"id":44,"en":"Report to work","ko":"출근하다"},{"id":45,"en":"Reserve the right to + 동사원형","ko":"~할 권한을 보유하다"},{"id":46,"en":"Shift","ko":"교대 근무"},{"id":47,"en":"Make a reservation = book","ko":"예약하다"},{"id":48,"en":"Display / take initiative","ko":"솔선수범하다, 진취력을 보이다"},{"id":49,"en":"Eagerly / long awaited","ko":"열렬히 / 오래 기다려 온"},{"id":50,"en":"Exceed projection / expectations","ko":"예상 / 기대치를 뛰어넘다"},{"id":51,"en":"Even before / after","ko":"~전부터도 / ~후에서야"},{"id":52,"en":"Feature","ko":"특징으로 하다, 포함하다, (잡지 등에) 실리다"},{"id":53,"en":"Capacity = title = post = position = role","ko":"직책, 지위"},{"id":54,"en":"Seating capacity","ko":"좌석 수용치"},{"id":55,"en":"The result suggests that ~","ko":"그 결과는 ~를 암시한다"},{"id":56,"en":"Put emphasis on","ko":"~에 주안점을 두다, 강조하다"},{"id":57,"en":"Unless otherwise p.p","ko":"달리 ~하지 않는다면"},{"id":58,"en":"Terms and conditions","ko":"(계약, 합의서 등의) 약관, 조건"},{"id":59,"en":"Promotional material","ko":"홍보 자료"},{"id":60,"en":"Supplementary material","ko":"보충 자료"}]},{"day":7,"label":"Day 7","part":"Part. 6~7 빈출 단어","note":"Part 6~7 · 문장·독해 표현","words":[{"id":1,"en":"Well-established","ko":"자리를 확실하게 잡은, 인정받는"},{"id":2,"en":"Effective / commencing + 시점","ko":"~부터 시작하여"},{"id":3,"en":"A wealth of = a (wide) selection of = a (wide) variety of = a (wide) range of","ko":"다양한, 풍부한"},{"id":4,"en":"It remains to be seen","ko":"그것은 두고 봐야 한다 (whether와 짝)"},{"id":5,"en":"Online presence","ko":"온라인 입지, 온라인상에서의 존재감"},{"id":6,"en":"Go into effect = come into effect","ko":"시행되다, 발효되다"},{"id":7,"en":"Put A into effect = bring A into effect","ko":"A를 실시하다"},{"id":8,"en":"Terms and conditions","ko":"(계약서의) 약관, 조항, 조건"},{"id":9,"en":"In a timely manner","ko":"시기 적절하게"},{"id":10,"en":"In regard to = with regard to","ko":"~에 관해 (전치사)"},{"id":11,"en":"Regarding = concerning = about = on","ko":"~에 관해 (전치사)"},{"id":12,"en":"(By) courtesy of","ko":"~덕분에"},{"id":13,"en":"In exchange for","ko":"~에 대한 답례로"},{"id":14,"en":"Attached = enclosed = included","ko":"첨부된 (p.p 우세)"},{"id":15,"en":"Attachment","ko":"첨부 파일"},{"id":16,"en":"At your earliest convenience","ko":"되도록 빨리"},{"id":17,"en":"Be accompanied by the receipt","ko":"영수증을 지참하다"},{"id":18,"en":"Please note that ~","ko":"~을 유념하다"},{"id":19,"en":"Perk = additional benefit","ko":"(급료 이외의) 특전"},{"id":20,"en":"Confidential = classified = sensitive","ko":"기밀의"},{"id":21,"en":"In attendance","ko":"참석한, 출석한"},{"id":22,"en":"Accountable for / to + 명사","ko":"책임이 있는"},{"id":23,"en":"(As) per your request = at the request of","ko":"~의 요청에 따라"},{"id":24,"en":"As discussed","ko":"논의된 바와 같이"},{"id":25,"en":"As stated","ko":"언급된 바와 같이"},{"id":26,"en":"It remains to be seen","ko":"그것은 지켜봐야 한다"},{"id":27,"en":"Rest assured that ~","ko":"~하니 안심하세요 (걱정하지 마세요)"},{"id":28,"en":"Should + 주어 + 동사","ko":"만약 ~하면 (if 도치 구문)"},{"id":29,"en":"In response to","ko":"~에 부응하여"},{"id":30,"en":"On behalf of","ko":"~을 대표하여, 대신하여"},{"id":31,"en":"If applicable","ko":"해당되는 경우"},{"id":32,"en":"If necessary","ko":"필요하다면"},{"id":33,"en":"In the interim = in the meantime = meanwhile","ko":"그 사이에, 그 동안에"},{"id":34,"en":"Deposit","ko":"보증금, 계약금"},{"id":35,"en":"Withdrawal","ko":"인출"},{"id":36,"en":"Those interested","ko":"관심 있는 사람(들)"},{"id":37,"en":"Upon completion","ko":"완성되면"},{"id":38,"en":"Upon request = on request","ko":"요청하면, 요청이 있으면"},{"id":39,"en":"Upon receipt = on receipt","ko":"수령 즉시, 수령하는 대로"},{"id":40,"en":"Around the clock","ko":"24시간 내내"},{"id":41,"en":"See to it that + 주어 + 동사","ko":"반드시 ~하도록"},{"id":42,"en":"Look forward to + 명사","ko":"~을 기대하다"},{"id":43,"en":"Follow up on","ko":"후속 조치를 하다, 이어 나가다"},{"id":44,"en":"As for","ko":"~의 입장에서는, ~에 관해서는"},{"id":45,"en":"Be due to + 동사원형 = be slated to + 동사원형","ko":"~할 예정이다"},{"id":46,"en":"Used to + 동사원형","ko":"(과거에) 하곤 했었다"},{"id":47,"en":"Be used to + 명사 = get used to + 명사","ko":"~에 익숙하다, 적응하다"},{"id":48,"en":"Be used to + 동사원형","ko":"~하기 위해 사용되다"},{"id":49,"en":"Last-minute","ko":"막판의"},{"id":50,"en":"Take A into consideration","ko":"A를 고려하다"},{"id":51,"en":"Considering (that) ~ = given (that) ~","ko":"~인 점을 고려하면"},{"id":52,"en":"On such short notice","ko":"갑작스러운 요청에도"},{"id":53,"en":"Keep informed","ko":"계속 확인하다"},{"id":54,"en":"Keep + 사람 + informed","ko":"~에게 계속 알려주다"},{"id":55,"en":"Come across","ko":"우연히 알게 되다"},{"id":56,"en":"Our records show that ~","ko":"기록상 ~한 것으로 되어 있다"},{"id":57,"en":"Within budget = reasonable = affordable = competitive","ko":"저렴한"},{"id":58,"en":"Complimentary = at no cost = at no charge = free of charge","ko":"무료로"},{"id":59,"en":"Complementary","ko":"보충의"},{"id":60,"en":"Up front","ko":"선불로 (upfront 솔직한)"}]},{"day":8,"label":"Day 8","part":"패러프레이징 빈출 표현","note":"Paraphrasing · 동의어 90","words":[{"id":1,"en":"Acquire = purchase","ko":"인수하다"},{"id":2,"en":"Advice, tips = pointers","ko":"충고, 조언"},{"id":3,"en":"Agreement = contract","ko":"계약"},{"id":4,"en":"Authorize = approve","ko":"승인하다"},{"id":5,"en":"Blueprint = layout = floor plan = drawing","ko":"청사진"},{"id":6,"en":"Brochure = pamphlet = booklet","ko":"안내 책자"},{"id":7,"en":"Challenging = difficult","ko":"어려운"},{"id":8,"en":"Change = update = revise = modify","ko":"바꾸다, 변경하다"},{"id":9,"en":"Constraint = limitation","ko":"제한, 제약"},{"id":10,"en":"Contest = competition","ko":"대회"},{"id":11,"en":"Contribution = donation = financial support","ko":"기부"},{"id":12,"en":"Detour = alternative route","ko":"우회 도로"},{"id":13,"en":"Dimension = measurement","ko":"치수, 측량"},{"id":14,"en":"Estimate = quotation = quote","ko":"견적(서)"},{"id":15,"en":"Event = gala = festival = celebration = banquet = function = party = occasion","ko":"행사"},{"id":16,"en":"Expand = enlarge","ko":"확장하다"},{"id":17,"en":"Examine = inspect = study","ko":"검토하다, 점검하다"},{"id":18,"en":"Factory = plant = manufacturing facility","ko":"공장"},{"id":19,"en":"Friend = neighbor = acquaintance","ko":"친구, 지인"},{"id":20,"en":"Initiative = plan","ko":"계획"},{"id":21,"en":"Inaccurate = wrong","ko":"부정확한"},{"id":22,"en":"Launch = introduce = release","ko":"출시하다"},{"id":23,"en":"Family = relative","ko":"친척"},{"id":24,"en":"Locate = look for = find","ko":"찾다"},{"id":25,"en":"Lecture = talk = speech","ko":"강연, 연설"},{"id":26,"en":"Professional = expert = specialist = technician","ko":"전문가"},{"id":27,"en":"Promote = advertise = publicize","ko":"홍보하다"},{"id":28,"en":"Reimburse = compensate","ko":"상환하다"},{"id":29,"en":"Renowned = famous = noted = widely known = distinguished = accomplished","ko":"유명한"},{"id":30,"en":"Room = space","ko":"공간"},{"id":31,"en":"Sample = try","ko":"시식하다, 시착해 보다"},{"id":32,"en":"Schedule = arrange = set","ko":"일정을 잡다"},{"id":33,"en":"Shuttle = transportation","ko":"셔틀(버스), 교통수단"},{"id":34,"en":"Blizzard / storm / heavy rain = inclement weather","ko":"눈보라 / 폭풍 / 폭우, 악천후"},{"id":35,"en":"Straightforward = not complicated = self-explanatory","ko":"간결한, 쉬운, 설명이 필요 없는"},{"id":36,"en":"Warranty = guarantee","ko":"(제품의 품질) 보증(서)"},{"id":37,"en":"Workshop = training session","ko":"워크숍, 교육 과정"},{"id":38,"en":"Easy to use = user-friendly","ko":"사용하기 쉬운"},{"id":39,"en":"Business card = contact information","ko":"명함, 연락처"},{"id":40,"en":"City official = city government = mayor","ko":"시 공무원, 시 정부, 시장"},{"id":41,"en":"Expedited shipping = express shipping","ko":"빠른 배송"},{"id":42,"en":"Hiring process = recruiting process","ko":"채용 과정"},{"id":43,"en":"Job candidate = applicant","ko":"지원자"},{"id":44,"en":"Job opening = vacancy = position","ko":"일자리, 공석"},{"id":45,"en":"Sales figures = sales numbers","ko":"판매 수치"},{"id":46,"en":"Train station = railway = track","ko":"기차역"},{"id":47,"en":"Call off = cancel","ko":"~을 취소하다"},{"id":48,"en":"Look into = investigate","ko":"~을 조사하다"},{"id":49,"en":"Come up with an idea = brainstorm","ko":"아이디어를 떠올리다"},{"id":50,"en":"Get rid of = discard = dispose of = remove","ko":"~을 없애다"},{"id":51,"en":"Proceed to = head to = go to","ko":"~로 향하다"},{"id":52,"en":"Push back = postpone = defer","ko":"~을 뒤로 미루다, 지연시키다"},{"id":53,"en":"Turn down = reject = decline = deny","ko":"~을 거절하다"},{"id":54,"en":"Work extra hours = work overtime","ko":"야근하다, 추가 근무하다"},{"id":55,"en":"Demonstrate = show A how to","ko":"시연하다, A에게 어떻게 ~하는지 보여주다"},{"id":56,"en":"Cannot find = misplace","ko":"~을 찾을 수 없다, 분실하다"},{"id":57,"en":"Draft = rough version = first version","ko":"초안"},{"id":58,"en":"Idea / suggestion / opinions on ~ = what do you think of","ko":"~에 대한 생각 / 제안 / 의견"},{"id":59,"en":"Be on time = be punctual","ko":"시간을 엄수하다"},{"id":60,"en":"Last long = durable","ko":"오래가다, 내구성이 좋은"},{"id":61,"en":"Two weeks ago / last week = recently","ko":"최근에"},{"id":62,"en":"Show A around = give A a tour of","ko":"A에게 (장소 등을) 보여주며 안내해 주다, A에게 견학을 시켜주다"},{"id":63,"en":"Make it = attend","ko":"(시간 맞춰) 참석하다"},{"id":64,"en":"Unique / special = unlike other ~","ko":"다른 ~과는 달리"},{"id":65,"en":"Be close to = be adjacent to","ko":"~에 가깝다"},{"id":66,"en":"Be in charge of = be responsible for","ko":"~을 담당하다"},{"id":67,"en":"Be out of town = be away on business = unavailable","ko":"출장 가다, 출장 중인"},{"id":68,"en":"Be prohibited = be forbidden = be not allowed","ko":"~이 금지되다, ~을 삼가다"},{"id":69,"en":"Flyer (flier), leaflet = promotional material","ko":"전단지, 판촉물, 홍보 자료"},{"id":70,"en":"Material = handout","ko":"자료"},{"id":71,"en":"Reporter = journalist","ko":"기자"},{"id":72,"en":"Fill out a survey = complete a questionnaire","ko":"설문조사를 작성하다"},{"id":73,"en":"Complimentary = at no charge = free of charge","ko":"무료의"},{"id":74,"en":"Ride-share program = car pool","ko":"승용차 함께 타기"},{"id":75,"en":"Hiring process = recruiting process","ko":"채용 과정"},{"id":76,"en":"Put together = assemble","ko":"~을 조립하다"},{"id":77,"en":"Come along with = accompany","ko":"~와 동행하다"},{"id":78,"en":"Hand out = pass out = pass around = distribute","ko":"~을 나누어 주다"},{"id":79,"en":"Deal with = handle = manage = address = take care of","ko":"~을 다루다, 처리하다"},{"id":80,"en":"Garment = attire = apparel = clothing","ko":"의류"},{"id":81,"en":"Visit = stop by = come by = drop by","ko":"방문하다, 잠깐 들르다"},{"id":82,"en":"Work together with = collaborate with","ko":"~와 협력하다"},{"id":83,"en":"Resign = step down from = leave = retire","ko":"사임하다"},{"id":84,"en":"Know well about = be familiar with = be an expert about","ko":"~을 잘 알다"},{"id":85,"en":"Run short on = not enough","ko":"~이 부족하다"},{"id":86,"en":"Out of order = malfunctioning = not working properly = out of service","ko":"고장 난"},{"id":87,"en":"Out of stock = unavailable = not available","ko":"재고가 없는"},{"id":88,"en":"Form = document = report = paperwork","ko":"문서, 양식"},{"id":89,"en":"Gadget = device = equipment = machine","ko":"기계, 장치"},{"id":90,"en":"Relocate to = move = transfer","ko":"~로 이전하다"}]}];
 const COMBINED_AUDIO = false;
 
 const TOTAL_DAYS = DAYS.length;
@@ -782,6 +932,7 @@ function switchDay(d) {
   buildFcDeck();
   renderCard();
   if (document.getElementById("panel-quiz").classList.contains("active")) startQuiz();
+  syncColDay();
 }
 
 prevDayBtn.onclick = () => {
@@ -812,6 +963,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     if (btn.dataset.tab === "list") renderList();
     if (btn.dataset.tab === "card") renderCard();
     if (btn.dataset.tab === "quiz") startQuiz();
+    if (btn.dataset.tab === "col") renderCol();
   };
 });
 
@@ -1020,6 +1172,288 @@ function renderQuiz() {
     };
   });
 }
+
+// ══ 짝꿍 단어 (Day 5) ══
+const esc = escapeHtml;
+const COL_GROUPS = [
+  { key: "in", label: "+ in", desc: "참여·전문·결과" },
+  { key: "to", label: "+ to", desc: "대상·방향" },
+  { key: "with", label: "+ with", desc: "함께·갖춤·접촉" },
+  { key: "for", label: "+ for", desc: "목적·대상·자격" },
+  { key: "from", label: "+ from", desc: "원인·출처·금지" },
+  { key: "about", label: "+ about / into", desc: "걱정·문의·조사" },
+  { key: "on", label: "+ on / upon", desc: "의존·주제" },
+  { key: "out", label: "+ of / up / over / out", desc: "구동사·부사" },
+  { key: "etc", label: "기타 · 부사", desc: "before / after" }
+];
+const COL_PAIRS = {
+  succeed: "Succeed in vs Succeed to",
+  take: "Take over vs Take up",
+  apply: "Apply to vs Apply for",
+  pleased: "Be pleased with vs Be pleased to",
+  inquire: "Inquire about vs Inquire into",
+  proceed: "Proceed with vs Proceed to",
+  result: "Result in vs Result from",
+  come: "Come in vs Come with vs Come up with",
+  collaborate: "Collaborate with vs Collaborate on",
+  graduate: "Graduate from vs Graduate in"
+};
+const COL_QUIZ_POOL = ["in", "to", "with", "for", "from", "about", "into", "on", "of", "up", "over", "out", "before", "after"];
+let colMode = "all";       // all | maskPair
+let colMaskKo = false;
+let colGroup = "all";      // all | group key | pair
+let colView = "glance";    // glance | quiz
+let colReveal = new Set();
+let colKoReveal = new Set();
+let cqStarted = false, cqList = [], cqIdx = 0, cqScore = 0, cqWrong = [], cqLocked = false;
+
+function colData() { const d = dayInfo(currentDay); return (d.collocations && d.collocations.length) ? d.collocations : null; }
+function colFormNotes() { const d = dayInfo(currentDay); return d.colFormNotes || []; }
+
+function syncColDay() {
+  const has = !!colData();
+  const tabBtn = document.getElementById("tabColBtn");
+  tabBtn.style.display = has ? "" : "none";
+  document.getElementById("tabsBar").classList.toggle("col-on", has);
+  if (!has) {
+    if (tabBtn.classList.contains("active")) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelector('.tab-btn[data-tab="list"]').classList.add("active");
+      document.getElementById("panel-list").classList.add("active");
+      renderList();
+    }
+    return;
+  }
+  colMode = "all"; colMaskKo = false; colGroup = "all"; colView = "glance";
+  colReveal.clear(); colKoReveal.clear();
+  cqStarted = false; cqList = []; cqIdx = 0; cqScore = 0; cqWrong = []; cqLocked = false;
+  if (document.getElementById("panel-col").classList.contains("active")) renderCol();
+}
+
+function renderCol() {
+  if (!colData()) return;
+  document.getElementById("colViewGlance").classList.toggle("active", colView === "glance");
+  document.getElementById("colViewQuiz").classList.toggle("active", colView === "quiz");
+  document.getElementById("colGlance").style.display = colView === "glance" ? "" : "none";
+  document.getElementById("colQuiz").style.display = colView === "quiz" ? "" : "none";
+  if (colView === "glance") renderColGlance();
+  else if (!cqStarted) startColQuiz();
+  else renderColQuiz();
+}
+
+function buildColChips() {
+  const entries = colData();
+  const wrap = document.getElementById("colGroupChips");
+  let html = `<button class="chip${colGroup === "all" ? " on" : ""}" data-cg="all" type="button">전체 그룹 ${entries.length}</button>`;
+  COL_GROUPS.forEach(g => {
+    const list = entries.filter(e => e.g === g.key);
+    if (!list.length) return;
+    html += `<button class="chip${colGroup === g.key ? " on" : ""}" data-cg="${g.key}" type="button">${esc(g.label)} ${list.length}</button>`;
+  });
+  const pairN = entries.filter(e => e.pair).length;
+  html += `<button class="chip pair-chip${colGroup === "pair" ? " on" : ""}" data-cg="pair" type="button">⚡ 헷갈리는 쌍 ${pairN}</button>`;
+  wrap.innerHTML = html;
+  wrap.querySelectorAll(".chip").forEach(b => {
+    b.onclick = () => { colGroup = b.dataset.cg; colReveal.clear(); renderColGlance(); };
+  });
+}
+
+function colItemHtml(e, maskPair) {
+  const key = e.k;
+  const blankShown = !maskPair || colReveal.has(key);
+  const koHidden = colMaskKo && !colKoReveal.has(key);
+  const showExtra = !maskPair || colReveal.has(key);
+  const showAns = e.show || e.ans;
+  let h = `<div class="col-item${e.pair ? " paired" : ""}" data-key="${key}">`;
+  h += `<div class="col-line"><span class="col-num">#${e.w}</span><span class="col-word">${esc(e.word)}</span>`;
+  h += `<button class="col-blank${blankShown ? "" : " blank"}" data-key="${key}" type="button">${blankShown ? esc(showAns) : "___"}</button>`;
+  if (e.after) h += `<span class="col-tail">${esc(e.after)}</span>`;
+  h += `<button class="icon-btn col-speak" data-w="${e.w}" type="button" title="발음 듣기">🔊</button></div>`;
+  h += `<div class="col-ko${koHidden ? " hidden-ko" : ""}" data-key="${key}">${esc(e.ko)}</div>`;
+  if (showExtra) {
+    h += `<div class="col-extra">`;
+    if (e.syn && e.syn.length) h += `<p class="col-syn">= ${e.syn.map(esc).join(" · ")}</p>`;
+    if (e.pairNote && colGroup === "pair") h += `<p class="col-note col-pairnote">⚡ ${esc(e.pairNote)}</p>`;
+    else h += `<p class="col-note">${esc(e.note)}</p>`;
+    h += `</div>`;
+  }
+  h += `</div>`;
+  return h;
+}
+
+function colFormNotesHtml() {
+  const notes = colFormNotes();
+  if (!notes.length) return "";
+  let h = `<div class="col-notes"><h3 class="col-notes-title">짝꿍 없이 어형·결합으로 구분하는 단어 ${notes.length}개</h3>`;
+  h += `<p class="col-notes-sub">Day 5 60개 중 전치사 짝꿍 대신 어형·결합으로 나오는 단어들이에요.</p>`;
+  notes.forEach(n => {
+    h += `<div class="col-note-item"><div class="col-note-word">${esc(n.word)}<span>${esc(n.ko)}</span></div><p class="col-note-tip">${esc(n.tip)}</p></div>`;
+  });
+  h += `</div>`;
+  return h;
+}
+
+function renderColGlance() {
+  const entries = colData();
+  if (!entries) return;
+  buildColChips();
+  document.getElementById("colAllBtn").classList.toggle("on", colMode === "all");
+  document.getElementById("colMaskPairBtn").classList.toggle("on", colMode === "maskPair");
+  document.getElementById("colMaskKoBtn").classList.toggle("on", colMaskKo);
+  document.getElementById("colCount").textContent = `${entries.length}개 짝꿍`;
+  const sheet = document.getElementById("colSheet");
+  const maskPair = colMode === "maskPair";
+  let html = "";
+  if (colGroup === "pair") {
+    Object.keys(COL_PAIRS).forEach(pk => {
+      const list = entries.filter(e => e.pair === pk);
+      if (!list.length) return;
+      html += `<div class="col-group"><div class="col-group-head"><span class="col-group-label">⚡ ${esc(COL_PAIRS[pk])}</span><span class="col-group-n">${list.length}개</span></div>`;
+      html += list.map(e => colItemHtml(e, maskPair)).join("") + `</div>`;
+    });
+  } else {
+    COL_GROUPS.forEach(g => {
+      if (colGroup !== "all" && colGroup !== g.key) return;
+      const list = entries.filter(e => e.g === g.key);
+      if (!list.length) return;
+      html += `<div class="col-group"><div class="col-group-head"><span class="col-group-label">${esc(g.label)}</span><span class="col-group-desc">${esc(g.desc)}</span><span class="col-group-n">${list.length}개</span></div>`;
+      html += list.map(e => colItemHtml(e, maskPair)).join("") + `</div>`;
+    });
+    if (colGroup === "all" && colFormNotes().length) html += colFormNotesHtml();
+  }
+  sheet.innerHTML = html;
+  sheet.querySelectorAll(".col-blank").forEach(btn => {
+    btn.onclick = () => {
+      const key = btn.dataset.key;
+      const e = entries.find(x => x.k === key);
+      if (!e) return;
+      if (maskPair && !colReveal.has(key)) {
+        colReveal.add(key);
+        renderColGlance();
+        playAudio({ id: e.w });
+      } else {
+        playAudio({ id: e.w }, btn);
+      }
+    };
+  });
+  sheet.querySelectorAll(".col-ko").forEach(el => {
+    el.onclick = () => {
+      if (!colMaskKo) return;
+      const key = el.dataset.key;
+      if (colKoReveal.has(key)) colKoReveal.delete(key); else colKoReveal.add(key);
+      renderColGlance();
+    };
+  });
+  sheet.querySelectorAll(".col-speak").forEach(btn => {
+    btn.onclick = () => playAudio({ id: Number(btn.dataset.w) }, btn);
+  });
+}
+
+function allColEntries() { return colData() || []; }
+
+function startColQuiz(customList = null) {
+  const base = customList || allColEntries();
+  cqList = [...base].sort(() => Math.random() - 0.5);
+  cqIdx = 0; cqScore = 0; cqWrong = []; cqLocked = false; cqStarted = true;
+  renderColQuiz();
+}
+
+function colQuizOptions(cur) {
+  const entries = allColEntries();
+  const wrongs = [];
+  const push = a => { if (a && a !== cur.ans && !wrongs.includes(a)) wrongs.push(a); };
+  if (cur.pair) entries.filter(e => e.pair === cur.pair).forEach(e => push(e.ans));
+  entries.filter(e => e.w === cur.w).forEach(e => push(e.ans));
+  entries.filter(e => e.g === cur.g).forEach(e => { if (Math.random() < 0.35) push(e.ans); });
+  [...COL_QUIZ_POOL].sort(() => Math.random() - 0.5).forEach(a => { if (wrongs.length < 3) push(a); });
+  return [cur.ans, ...wrongs.slice(0, 3)].sort(() => Math.random() - 0.5);
+}
+
+function renderColQuiz() {
+  const box = document.getElementById("colQuizBox");
+  const retryBtn = document.getElementById("colRetryWrongBtn");
+  retryBtn.style.display = cqWrong.length ? "" : "none";
+  retryBtn.textContent = `틀린 ${cqWrong.length}개만 다시 풀기`;
+  if (!cqList.length) {
+    box.innerHTML = `<div class="colq-result"><h3>문제 없음</h3><p>짝꿍 단어가 없어요.</p></div>`;
+    return;
+  }
+  if (cqIdx >= cqList.length) {
+    const total = cqList.length, perfect = !cqWrong.length;
+    box.innerHTML = `
+      <div class="colq-result">
+        <div class="colq-score-big">${cqScore} / ${total}</div>
+        <h3>${perfect ? "전부 맞혔어요! 🏆" : `틀린 ${cqWrong.length}개를 다시 풀어 봐요`}</h3>
+        <p>${perfect ? `${total}개 짝꿍을 완벽하게 다 맞히셨어요!` : "틀린 문제는 '틀린 것만 다시 풀기'로 바로 복습할 수 있어요."}</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          ${cqWrong.length ? `<button class="btn-mini" id="colResultRetryBtn" type="button">틀린 ${cqWrong.length}개만 다시 풀기</button>` : ""}
+          <button class="btn-mini ghost" id="colResultRestartBtn" type="button">처음부터 다시</button>
+        </div>
+      </div>`;
+    if (cqWrong.length) document.getElementById("colResultRetryBtn").onclick = () => startColQuiz(cqWrong);
+    document.getElementById("colResultRestartBtn").onclick = () => startColQuiz();
+    return;
+  }
+  const cur = cqList[cqIdx];
+  const opts = colQuizOptions(cur);
+  const pct = Math.round((cqIdx / cqList.length) * 100);
+  box.innerHTML = `
+    <div class="colq-top"><span>문제 ${cqIdx + 1} / ${cqList.length}</span><span>맞힌 개수 ${cqScore}</span></div>
+    <div class="colq-bar"><div style="width:${pct}%"></div></div>
+    <div class="colq-prompt">
+      <div class="colq-sentence">${esc(cur.word)} <span class="colq-blank">[ ? ]</span>${cur.after ? " " + esc(cur.after) : ""}</div>
+      <div class="colq-ko">${esc(cur.ko)}</div>
+    </div>
+    <div class="colq-opts">
+      ${opts.map(o => `<button class="colq-opt" data-ans="${esc(o)}" type="button">${esc(o)}</button>`).join("")}
+    </div>
+    <div class="colq-feedback" id="colqFeedback"></div>
+    <button class="colq-next" id="colqNextBtn" type="button" style="display:none;">다음 문제 →</button>
+  `;
+  cqLocked = false;
+  box.querySelectorAll(".colq-opt").forEach(btn => {
+    btn.onclick = () => {
+      if (cqLocked) return;
+      cqLocked = true;
+      const picked = btn.dataset.ans;
+      const correct = picked === cur.ans;
+      box.querySelectorAll(".colq-opt").forEach(b => {
+        b.disabled = true;
+        if (b.dataset.ans === cur.ans) b.classList.add("correct");
+        else if (b === btn) b.classList.add("wrong");
+      });
+      if (correct) cqScore++; else cqWrong.push(cur);
+      renderColQuizFeedback(cur, correct);
+      const nextBtn = document.getElementById("colqNextBtn");
+      nextBtn.style.display = "";
+      nextBtn.textContent = cqIdx + 1 >= cqList.length ? "결과 보기 →" : "다음 문제 →";
+      nextBtn.onclick = () => { cqIdx++; cqLocked = false; renderColQuiz(); };
+      document.getElementById("colRetryWrongBtn").style.display = cqWrong.length ? "" : "none";
+      document.getElementById("colRetryWrongBtn").textContent = `틀린 ${cqWrong.length}개만 다시 풀기`;
+    };
+  });
+}
+
+function renderColQuizFeedback(cur, correct) {
+  const fb = document.getElementById("colqFeedback");
+  fb.className = "colq-feedback show " + (correct ? "ok" : "ng");
+  const showAns = cur.show || cur.ans;
+  let h = `<div class="colq-fb-head">${correct ? "정답! ✅" : `아쉬워요. 정답은 ${esc(showAns)}`}</div>`;
+  h += `<div class="colq-fb-ans">${esc(cur.word)} <span style="color:var(--accent)">${esc(showAns)}</span>${cur.after ? " " + esc(cur.after) : ""} — ${esc(cur.ko)}</div>`;
+  if (cur.syn && cur.syn.length) h += `<p class="colq-fb-line colq-fb-syn">= ${cur.syn.map(esc).join(" · ")}</p>`;
+  if (cur.pairNote) h += `<p class="colq-fb-line colq-fb-pair">⚡ ${esc(cur.pairNote)}</p>`;
+  h += `<p class="colq-fb-line">${esc(cur.note)}</p>`;
+  fb.innerHTML = h;
+}
+
+document.getElementById("colViewGlance").onclick = () => { colView = "glance"; renderCol(); };
+document.getElementById("colViewQuiz").onclick = () => { colView = "quiz"; renderCol(); };
+document.getElementById("colAllBtn").onclick = () => { colMode = "all"; colReveal.clear(); renderColGlance(); };
+document.getElementById("colMaskPairBtn").onclick = () => { colMode = "maskPair"; colReveal.clear(); renderColGlance(); };
+document.getElementById("colMaskKoBtn").onclick = () => { colMaskKo = !colMaskKo; colKoReveal.clear(); renderColGlance(); };
+document.getElementById("colRestartBtn").onclick = () => startColQuiz();
+document.getElementById("colRetryWrongBtn").onclick = () => { if (cqWrong.length) startColQuiz(cqWrong); };
 
 // ---- boot ----
 (function boot() {
