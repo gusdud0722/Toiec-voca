@@ -1424,6 +1424,8 @@ function renderColQuiz() {
         else if (b === btn) b.classList.add("wrong");
       });
       if (correct) cqScore++; else cqWrong.push(cur);
+      const scoreEl = box.querySelector(".colq-top span:last-child");
+      if (scoreEl) scoreEl.textContent = `맞힌 개수 ${cqScore}`;
       renderColQuizFeedback(cur, correct);
       const nextBtn = document.getElementById("colqNextBtn");
       nextBtn.style.display = "";
