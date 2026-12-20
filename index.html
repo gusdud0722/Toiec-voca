@@ -1301,7 +1301,7 @@ function renderColGlance() {
   document.getElementById("colAllBtn").classList.toggle("on", colMode === "all");
   document.getElementById("colMaskPairBtn").classList.toggle("on", colMode === "maskPair");
   document.getElementById("colMaskKoBtn").classList.toggle("on", colMaskKo);
-  document.getElementById("colCount").textContent = `${entries.length}개 짝꿍`;
+  document.getElementById("colCount").textContent = `${entries.length}개`;
   const sheet = document.getElementById("colSheet");
   const maskPair = colMode === "maskPair";
   let html = "";
